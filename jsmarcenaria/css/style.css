@@ -6,11 +6,12 @@
 @font-face{font-family:"Work Sans";src:url("../fonts/work-sans-latin-600-normal.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 
 :root{
-  --cafe:#241A13;        /* marrom café das etiquetas da JS */
-  --cafe-2:#33261C;
+  --cafe:#0F2A1B;        /* verde-escuro da logo da JS */
+  --cafe-2:#173826;
+  --verde:#0E6B35;       /* verde do "JS" da logo */
   --nogueira:#8B6544;    /* madeira do ripado */
   --nogueira-esc:#5E4129;
-  --fendi:#E4D6C3;       /* bege das etiquetas */
+  --fendi:#E9E3D6;
   --mdf:#F1F0ED;         /* MDF branco, neutro */
   --grafite:#3B3B3D;
   --led:#F4B455;         /* fita de LED quente */
@@ -36,7 +37,7 @@ p{margin:0 0 1em}
 .previa{background:var(--led);color:var(--cafe);text-align:center;font-size:.85rem;padding:.45rem 1rem;line-height:1.4}
 
 /* Cabeçalho */
-.cabecalho{background:var(--cafe);color:var(--fendi);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(228,214,195,.12)}
+.cabecalho{background:var(--cafe);color:#F1ECE2;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(228,214,195,.12)}
 .topo{display:flex;align-items:center;justify-content:space-between;min-height:68px}
 .marca{display:flex;flex-direction:column;align-items:center;text-decoration:none;line-height:1}
 .marca-js{font-family:var(--serif);font-weight:500;font-size:2rem;letter-spacing:.02em;padding:0 .7rem;border-top:1px solid currentColor;border-bottom:1px solid currentColor;line-height:1.05}
@@ -58,7 +59,7 @@ p{margin:0 0 1em}
 /* Hero */
 .hero{background:var(--cafe);color:var(--fendi);padding:clamp(3rem,7vw,6rem) 0 clamp(3.5rem,7vw,6rem);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-.hero h1{font-size:clamp(2.9rem,6.4vw,5.4rem);font-weight:500;margin-bottom:.35em;color:#F3E9DB}
+.hero h1{font-size:clamp(2.9rem,6.4vw,5.4rem);font-weight:500;margin-bottom:.35em;color:#F4F0E6}
 .led{height:3px;width:min(340px,70%);background:var(--led);border-radius:2px;margin:0 0 1.8rem;box-shadow:0 0 18px 3px rgba(244,180,85,.55),0 6px 40px 8px rgba(244,180,85,.18);transform-origin:left;animation:acender 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes acender{
   0%{transform:scaleX(0);opacity:0}
@@ -66,9 +67,9 @@ p{margin:0 0 1em}
   62%{opacity:.9}66%{opacity:.4}72%{opacity:1}
   100%{transform:scaleX(1);opacity:1}
 }
-.hero-sub{max-width:44ch;font-size:1.12rem;color:#D9CAB5}
+.hero-sub{max-width:44ch;font-size:1.12rem;color:#D7DCCF}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:.8rem;margin:2rem 0 1.6rem}
-.hero-nota{font-size:.95rem;color:#CBB9A2;margin:0}
+.hero-nota{font-size:.95rem;color:#BFC9BB;margin:0}
 .estrelas{color:var(--led);letter-spacing:.12em;margin-right:.35rem}
 
 .hero-foto{position:relative;padding-left:clamp(2.5rem,6vw,5rem)}
@@ -99,11 +100,11 @@ p{margin:0 0 1em}
 
 /* Avaliações */
 .avaliacoes{background:var(--cafe);color:var(--fendi);padding:clamp(4rem,8vw,6.5rem) 0}
-.avaliacoes .intro{color:#CBB9A2}
+.avaliacoes .intro{color:#BFC9BB}
 .depoimentos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,3rem)}
 .depoimentos blockquote{margin:0;padding-left:1.3rem;border-left:5px solid var(--nogueira)}
-.depoimentos p{font-family:var(--serif);font-size:1.45rem;line-height:1.3;color:#F3E9DB}
-.depoimentos cite{font-style:normal;font-size:.88rem;color:#B9A68E}
+.depoimentos p{font-family:var(--serif);font-size:1.45rem;line-height:1.3;color:#F4F0E6}
+.depoimentos cite{font-style:normal;font-size:.88rem;color:#AEBBAA}
 
 /* Processo */
 .processo{padding:clamp(4rem,8vw,6.5rem) 0}
@@ -130,7 +131,7 @@ p{margin:0 0 1em}
 .local a:not(.btn){font-weight:600}
 
 /* Rodapé */
-.rodape{background:var(--cafe);color:#CBB9A2;padding:3rem 0 1.5rem;font-size:.95rem}
+.rodape{background:var(--cafe);color:#BFC9BB;padding:3rem 0 1.5rem;font-size:.95rem}
 .rodape-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
 .rodape p{margin:0 0 .3rem}
 .rodape-marca{color:var(--fendi);font-family:var(--serif);font-size:1.35rem;display:flex;align-items:center;gap:.7rem;margin-bottom:.8rem!important}
@@ -174,3 +175,21 @@ p{margin:0 0 1em}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* Logo real (recorte da arte do Google na prévia; no site final, arquivo próprio) */
+.logo-crop{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;background:#fff;border-radius:6px;flex:none}
+.logo-crop img{position:absolute;width:145%;max-width:none;height:auto;left:-27%;top:-14%}
+.logo-p{width:52px}
+.logo-g{width:min(240px,60vw);border-radius:10px;box-shadow:0 0 0 6px var(--fendi),0 0 0 7px #CFC6B6}
+.marca{flex-direction:row;gap:.75rem}
+.marca-txt{display:flex;flex-direction:column;line-height:1.15}
+.marca-txt b{font-family:var(--serif);font-weight:600;font-size:1.45rem;color:#F4F0E6}
+.marca-txt span{font-size:.8rem;color:#BFC9BB}
+.rodape-marca .logo-p{width:44px}
+.sobre{background:var(--fendi);padding:clamp(3.5rem,7vw,5.5rem) 0}
+.sobre-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.sobre p{max-width:58ch}
+.sobre .frase-placa{color:var(--verde);margin:1.2rem 0 0}
+.servicos h2,.processo h2{color:var(--cafe)}
+.lista-ripa li::before{background:var(--nogueira)}
+@media (max-width:720px){.sobre-grid{grid-template-columns:1fr}.logo-p{width:46px}.marca-txt b{font-size:1.3rem}}
