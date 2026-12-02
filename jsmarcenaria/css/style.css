@@ -178,7 +178,7 @@ p{margin:0 0 1em}
 
 /* Logo real (recorte da arte do Google na prévia; no site final, arquivo próprio) */
 .logo-crop{position:relative;display:block;overflow:hidden;aspect-ratio:1/1;background:#fff;border-radius:6px;flex:none}
-.logo-crop img{position:absolute;width:145%;max-width:none;height:auto;left:-27%;top:-14%}
+.logo-crop img{position:absolute;width:155%;max-width:none;height:auto;left:-30%;top:-19.5%}
 .logo-p{width:52px}
 .logo-g{width:min(240px,60vw);border-radius:10px;box-shadow:0 0 0 6px var(--fendi),0 0 0 7px #CFC6B6}
 .marca{flex-direction:row;gap:.75rem}
