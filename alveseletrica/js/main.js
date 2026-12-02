@@ -100,14 +100,26 @@ document.documentElement.classList.add('js');
   // Pré-carrega as fotos para a troca ser imediata
   Object.keys(servicos).forEach(function (k) { var i = new Image(); i.src = G + servicos[k].img + T; });
 
-  function ligar(b) {
+  var quadro = document.getElementById('quadro');
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ligar(b, automatico) {
     if (b.classList.contains('ligado')) return;
     var s = servicos[b.dataset.servico];
     if (!s) return;
     botoes.forEach(function (o) {
+      if (o.classList.contains('ligado')) {
+        o.classList.add('desligou');
+        setTimeout(function () { o.classList.remove('desligou'); }, 320);
+      }
       o.classList.remove('ligado');
       o.setAttribute('aria-pressed', 'false');
     });
+    if (quadro) {
+      quadro.classList.remove('clack');
+      void quadro.offsetWidth;
+      quadro.classList.add('clack');
+    }
     b.classList.add('ligado');
     b.setAttribute('aria-pressed', 'true');
     img.src = G + s.img + T;
@@ -119,10 +131,10 @@ document.documentElement.classList.add('js');
     void painel.offsetWidth;
     painel.classList.add('troca');
     // No celular, mostra o painel logo abaixo do quadro
-    if (window.innerWidth < 1000) {
+    if (!automatico && window.innerWidth < 1000) {
       var r = painel.getBoundingClientRect();
       if (r.top > window.innerHeight * 0.6) {
-        painel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+        painel.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'center' });
       }
     }
   }
@@ -130,4 +142,20 @@ document.documentElement.classList.add('js');
   botoes.forEach(function (b) {
     b.addEventListener('click', function () { ligar(b); });
   });
+
+  // O primeiro disjuntor começa desligado e "liga sozinho" quando o quadro aparece na tela
+  if (!reduz && quadro && 'IntersectionObserver' in window) {
+    var primeiro = botoes[0];
+    primeiro.classList.remove('ligado');
+    primeiro.setAttribute('aria-pressed', 'false');
+    var obsQ = new IntersectionObserver(function (ent) {
+      if (ent[0].isIntersecting) {
+        obsQ.disconnect();
+        setTimeout(function () {
+          if (!document.querySelector('.disj.ligado')) ligar(primeiro, true);
+        }, 450);
+      }
+    }, { threshold: 0.5 });
+    obsQ.observe(quadro);
+  }
 })();
