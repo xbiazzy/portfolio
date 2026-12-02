@@ -78,8 +78,8 @@ p { margin: 0 0 1em; }
 
 /* Hero: a luz acende */
 .hero { position: relative; overflow: hidden; color: var(--luz); min-height: min(88vh, 820px); display: flex; align-items: center; padding: 4.5rem 0 4rem; isolation: isolate; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.36) saturate(.85); animation: fundo-acende 1.6s .1s ease-out both; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(8, 13, 41, .94) 0%, rgba(8, 13, 41, .7) 45%, rgba(8, 13, 41, .25) 100%); }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.62) saturate(.9); animation: fundo-acende 1.6s .1s ease-out both; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(8, 13, 41, .92) 0%, rgba(8, 13, 41, .62) 42%, rgba(8, 13, 41, .08) 100%); }
 .hero-conteudo { position: relative; }
 .hero-moldura { position: relative; display: inline-block; padding: 1.2rem 1.1rem 1.3rem; margin: 0 0 1.8rem -1.1rem; }
 @media (min-width: 700px) { .hero-moldura { padding: 1.5rem 1.8rem 1.6rem; margin-left: -1.8rem; } }
@@ -100,7 +100,7 @@ p { margin: 0 0 1em; }
 .hero-nota:hover span:last-child { text-decoration: underline; }
 .estrelas { color: var(--ouro); letter-spacing: .12em; }
 
-@keyframes fundo-acende { 0% { filter: brightness(0) saturate(.85); } 35% { filter: brightness(.55) saturate(.85); } 42% { filter: brightness(.12) saturate(.85); } 55% { filter: brightness(.45) saturate(.85); } 100% { filter: brightness(.36) saturate(.85); } }
+@keyframes fundo-acende { 0% { filter: brightness(0) saturate(.9); } 35% { filter: brightness(.8) saturate(.9); } 42% { filter: brightness(.15) saturate(.9); } 55% { filter: brightness(.7) saturate(.9); } 100% { filter: brightness(.62) saturate(.9); } }
 @keyframes tubo-liga {
   0% { opacity: 0; } 8% { opacity: .9; } 12% { opacity: .1; } 20% { opacity: .75; } 24% { opacity: .2; }
   36% { opacity: 1; } 40% { opacity: .55; } 48%, 100% { opacity: 1; }
