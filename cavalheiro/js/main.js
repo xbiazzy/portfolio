@@ -283,4 +283,44 @@
       setTimeout(function () { [].forEach.call(cards, function (c) { c.classList.add('visto'); }); }, 5000);
     }
   })();
+  /* 10. Lousa interativa: toque num serviço e o preço ganha um círculo de giz */
+  (function () {
+    var itens = document.querySelectorAll('.lousa .lista > div');
+    if (!itens.length) return;
+    var chips = document.querySelectorAll('[data-comanda] .chip');
+    var dica = document.querySelector('[data-lousa-dica]');
+    function marcar(item) {
+      var ja = item.classList.contains('marcado');
+      itens.forEach(function (i) {
+        i.classList.remove('marcado');
+        i.setAttribute('aria-pressed', 'false');
+        var l = i.querySelector('.lousa-agendar'); if (l) l.remove();
+      });
+      if (ja) return;
+      item.classList.add('marcado');
+      item.setAttribute('aria-pressed', 'true');
+      var nome = item.querySelector('dt').textContent.trim();
+      var a = document.createElement('a');
+      a.className = 'lousa-agendar';
+      a.href = 'https://agendas.link/ocavalheiro';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'Agendar ' + nome.charAt(0).toLowerCase() + nome.slice(1);
+      a.addEventListener('click', function (e) { e.stopPropagation(); });
+      item.appendChild(a);
+      // se o serviço existir na comanda, já deixa escolhido lá também
+      chips.forEach(function (c) { if (c.getAttribute('data-servico') === nome && c.getAttribute('aria-checked') !== 'true') c.click(); });
+      if (dica) dica.hidden = true;
+    }
+    itens.forEach(function (item) {
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute('aria-pressed', 'false');
+      item.addEventListener('click', function () { marcar(item); });
+      item.addEventListener('keydown', function (e) {
+        if (e.target !== item) return;
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); marcar(item); }
+      });
+    });
+  })();
 })();

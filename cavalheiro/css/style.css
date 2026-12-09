@@ -227,13 +227,36 @@ nav { margin-left: auto; }
 .lista p { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .9rem; color: #b7bcb8; }
 .lista .destaque dd { color: var(--ouro); }
 .lista .destaque dt { color: #fff; }
+.lousa-dica { text-align: center; font-family: "Rye", Georgia, serif; font-size: 1rem; color: #ffd98a; margin: -1.6rem 0 2rem; transform: rotate(-2deg); }
+.lousa-dica::before { content: "↓ "; }
+.lista > div { cursor: pointer; position: relative; border-radius: 4px; transition: background-color .25s; }
+.lista > div:hover { background: rgba(236,239,234,.05); }
+.lista > div:focus-visible { outline: 2px dashed var(--giz); outline-offset: 2px; }
+.lista > div.marcado { background: rgba(236,239,234,.07); }
+.lista > div.marcado dt { color: #fff; }
+.lista dd { position: relative; }
+.lista dd::after {
+  content: ""; position: absolute; inset: -9px -12px -7px -12px;
+  border: 2px solid rgba(255,255,255,.88); border-radius: 50% 46% 52% 44% / 55% 48% 52% 45%;
+  transform: rotate(-5deg); opacity: 0; clip-path: inset(0 100% 0 0);
+  pointer-events: none;
+}
+.lista > div.marcado dd::after { opacity: 1; clip-path: inset(0 0 0 0); transition: clip-path .55s cubic-bezier(.6,0,.3,1), opacity .1s; }
+.lousa-agendar {
+  grid-column: 1 / -1; justify-self: start; margin-top: .6rem;
+  font: 700 1.05rem/1 "Barlow Condensed", sans-serif; color: #fff; text-decoration: none;
+  background: var(--azul); padding: .6rem .95rem; border-radius: var(--raio);
+  animation: surge .35s ease-out both;
+}
+.lousa-agendar::after { content: " ›"; }
+.lousa-agendar:hover { background: #1940b8; }
 .lousa-nota { margin: 1.8rem 0 0; font-size: .86rem; color: #a9aea9; text-align: center; }
 .lousa-btn { display: flex; width: fit-content; margin: 2.6rem auto 0; }
 @media (max-width: 760px) { .lousa-colunas { grid-template-columns: 1fr; } .lousa { border-width: 10px; } }
 
 /* Giz: escrito da esquerda para a direita quando aparece (só com JS) */
-html.anim .giz { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.5,0,.2,1); }
-html.anim .giz.visto { clip-path: inset(0 0 0 0); }
+html.anim .giz { clip-path: inset(-24px 100% -24px -24px); transition: clip-path .9s cubic-bezier(.5,0,.2,1); }
+html.anim .giz.visto { clip-path: inset(-24px -24px -24px -24px); }
 
 /* 12. Como agendar: passos que acendem + comanda interativa */
 .agendar { padding: 5rem 0; }
