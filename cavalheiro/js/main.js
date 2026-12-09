@@ -198,44 +198,14 @@
     setTimeout(function () { passos.forEach(function (p) { p.classList.add('ativo'); }); }, 12000);
   })();
 
-  /* 8. Comanda: o cliente escolhe o serviço e vê duração e valor */
+  /* 8. Botão "O que vai ser hoje?": leva até a lousa e chama atenção para a dica */
   (function () {
-    var caixa = document.querySelector('[data-comanda]');
-    if (!caixa) return;
-    var chips = caixa.querySelectorAll('.chip');
-    var campos = {
-      servico: caixa.querySelector('[data-c-servico]'),
-      tempo: caixa.querySelector('[data-c-tempo]'),
-      preco: caixa.querySelector('[data-c-preco]'),
-      btn: caixa.querySelector('[data-c-btn]')
-    };
-    function trocar(el, txt) {
-      if (!el || el.textContent === txt) return;
-      el.textContent = txt;
-      el.classList.remove('troca'); void el.offsetWidth; el.classList.add('troca');
-    }
-    function escolher(chip, foco) {
-      chips.forEach(function (c) {
-        var sel = c === chip;
-        c.setAttribute('aria-checked', sel ? 'true' : 'false');
-        c.tabIndex = sel ? 0 : -1;
-      });
-      if (foco) chip.focus();
-      var s = chip.getAttribute('data-servico');
-      trocar(campos.servico, s);
-      trocar(campos.tempo, chip.getAttribute('data-tempo'));
-      trocar(campos.preco, 'R$ ' + chip.getAttribute('data-preco'));
-      if (campos.btn) campos.btn.textContent = 'Agendar ' + s.charAt(0).toLowerCase() + s.slice(1);
-    }
-    chips.forEach(function (c, i) {
-      c.tabIndex = c.getAttribute('aria-checked') === 'true' ? 0 : -1;
-      c.addEventListener('click', function () { escolher(c, false); });
-      c.addEventListener('keydown', function (e) {
-        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        escolher(chips[(i + d + chips.length) % chips.length], true);
-      });
+    var btn = document.querySelector('[data-ir-lousa]');
+    var dica = document.querySelector('[data-lousa-dica]');
+    if (!btn || !dica) return;
+    btn.addEventListener('click', function () {
+      dica.hidden = false;
+      setTimeout(function () { dica.classList.remove('chama'); void dica.offsetWidth; dica.classList.add('chama'); }, 700);
     });
   })();
 
@@ -287,7 +257,6 @@
   (function () {
     var itens = document.querySelectorAll('.lousa .lista > div');
     if (!itens.length) return;
-    var chips = document.querySelectorAll('[data-comanda] .chip');
     var dica = document.querySelector('[data-lousa-dica]');
     function marcar(item) {
       var ja = item.classList.contains('marcado');
@@ -308,8 +277,6 @@
       a.textContent = 'Agendar ' + nome.charAt(0).toLowerCase() + nome.slice(1);
       a.addEventListener('click', function (e) { e.stopPropagation(); });
       item.appendChild(a);
-      // se o serviço existir na comanda, já deixa escolhido lá também
-      chips.forEach(function (c) { if (c.getAttribute('data-servico') === nome && c.getAttribute('aria-checked') !== 'true') c.click(); });
       if (dica) dica.hidden = true;
     }
     itens.forEach(function (item) {
