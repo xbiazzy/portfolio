@@ -296,6 +296,8 @@ html.anim .passos li:not(.ativo) { opacity: .55; }
 .galeria .g-largo img { position: absolute; inset: 0; }
 .galeria .g-faixa { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
 .galeria .g-faixa img { object-position: 50% 45%; }
+.galeria .foco-guitarra { object-position: 35% 40%; }
+.galeria .foco-poste { object-position: 20% 45%; }
 .insta { margin: 2rem 0 0; color: #c5c9cb; }
 .insta a { color: var(--azul-claro); font-weight: 600; }
 @media (max-width: 760px) {
