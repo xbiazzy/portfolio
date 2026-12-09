@@ -290,4 +290,40 @@
       });
     });
   })();
+  /* 11. Abas da lousa: Equipe × Felipe Dutra (o giz apaga e reescreve) */
+  (function () {
+    var abas = [].slice.call(document.querySelectorAll('[data-aba]'));
+    if (!abas.length) return;
+    function mostrar(aba, foco) {
+      abas.forEach(function (a) {
+        var sel = a === aba;
+        a.setAttribute('aria-selected', sel ? 'true' : 'false');
+        a.tabIndex = sel ? 0 : -1;
+        var painel = document.getElementById(a.getAttribute('aria-controls'));
+        if (!painel) return;
+        if (sel) {
+          painel.hidden = false;
+          var gizes = painel.querySelectorAll('.giz');
+          if (raiz.classList.contains('anim')) {
+            gizes.forEach(function (g) { g.classList.remove('visto'); });
+            void painel.offsetWidth;
+            gizes.forEach(function (g, i) { setTimeout(function () { g.classList.add('visto'); }, 60 + i * 55); });
+          }
+        } else {
+          painel.hidden = true;
+          painel.querySelectorAll('.marcado').forEach(function (m) { m.click(); });
+        }
+      });
+      if (foco) aba.focus();
+    }
+    abas.forEach(function (a, i) {
+      a.addEventListener('click', function () { mostrar(a, false); });
+      a.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        mostrar(abas[(i + d + abas.length) % abas.length], true);
+      });
+    });
+  })();
 })();

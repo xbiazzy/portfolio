@@ -52,6 +52,7 @@ p { margin: 0 0 1em; }
 address { font-style: normal; }
 :focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 3px; }
 .container { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+[hidden] { display: none !important; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .pular { position: absolute; left: -999px; top: 0; z-index: 200; background: var(--gelo); color: var(--preto); padding: .6rem 1rem; }
@@ -221,6 +222,19 @@ nav { margin-left: auto; }
 .lista p { grid-column: 1 / -1; margin: .15rem 0 0; font-size: .9rem; color: #b7bcb8; }
 .lista .destaque dd { color: var(--ouro); }
 .lista .destaque dt { color: #fff; }
+.abas { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; margin: 0 auto 2rem; padding: .35rem; width: fit-content; max-width: 100%; border: 2px solid rgba(236,239,234,.3); border-radius: 999px; }
+.abas button {
+  min-height: 46px; padding: .5rem 1.2rem; border-radius: 999px; border: 0; cursor: pointer;
+  background: transparent; color: var(--giz); font: 700 1.1rem/1.1 "Barlow Condensed", sans-serif; letter-spacing: .02em;
+  transition: background-color .25s, color .25s;
+}
+.abas button:hover { background: rgba(236,239,234,.08); }
+.abas button[aria-selected="true"] { background: var(--giz); color: var(--lousa); }
+.aba-extra { font-weight: 500; opacity: .75; }
+.lista dd small { font-family: "Archivo", sans-serif; font-size: .7rem; opacity: .75; margin-right: .2rem; }
+.lista-trat dd { color: #ffd98a; }
+.trat-nota { font-size: .88rem; color: #b7bcb8; margin: 1rem 0 0; }
+@media (max-width: 480px) { .abas { border-radius: 14px; width: 100%; } .abas button { flex: 1 1 100%; } }
 .lousa-dica { text-align: center; font-family: "Rye", Georgia, serif; font-size: 1rem; color: #ffd98a; margin: -1.6rem 0 2rem; transform: rotate(-2deg); }
 .lousa-dica::before { content: "↓ "; }
 .lousa-dica.chama { animation: chama 1.4s ease-in-out 2; }
@@ -248,7 +262,7 @@ nav { margin-left: auto; }
 .lousa-agendar:hover { background: #1940b8; }
 .lousa-nota { margin: 1.8rem 0 0; font-size: .86rem; color: #a9aea9; text-align: center; }
 .lousa-btn { display: flex; width: fit-content; margin: 2.6rem auto 0; }
-@media (max-width: 760px) { .lousa-colunas { grid-template-columns: 1fr; } .lousa { border-width: 10px; } }
+@media (max-width: 760px) { .lousa-colunas { grid-template-columns: 1fr; } .lousa-colunas > div + div > h3:first-child { margin-top: 1.4rem; } .lousa { border-width: 10px; } }
 
 /* Giz: escrito da esquerda para a direita quando aparece (só com JS) */
 html.anim .giz { clip-path: inset(-24px 100% -24px -24px); transition: clip-path .9s cubic-bezier(.5,0,.2,1); }
