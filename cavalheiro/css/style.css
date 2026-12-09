@@ -384,6 +384,9 @@ html.anim .rv-card.visto { opacity: 1; transform: none; }
 .credito { margin-top: 2.2rem !important; font-size: .86rem; }
 @media (max-width: 760px) { .rodape-grid { grid-template-columns: 1fr; } }
 
+.ctd-coracao{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;color:#83acbd;animation:ctd-bate 1.4s ease-in-out infinite}
+@keyframes ctd-bate{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.ctd-coracao{animation:none}}
 .whats-flutuante { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 70; width: 58px; height: 58px; border-radius: 50%; background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
 
 .pagina { padding: 3rem 0 4rem; }
