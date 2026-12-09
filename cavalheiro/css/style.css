@@ -129,11 +129,6 @@ nav { margin-left: auto; }
 .navalha-linha { display: block; position: relative; width: fit-content; animation: corte 1s cubic-bezier(.7,0,.2,1) both; }
 .navalha-linha:nth-child(1) { animation-delay: .9s; }
 .navalha-linha:nth-child(2) { animation-delay: 1.35s; color: var(--led); }
-.navalha-linha::after {
-  content: ""; position: absolute; top: 4%; bottom: 4%; left: 0; width: 3px;
-  background: #fff; box-shadow: 0 0 12px 3px rgba(190,220,255,.9);
-  opacity: 0; animation: lamina 1s cubic-bezier(.7,0,.2,1) both; animation-delay: inherit;
-}
 .hero-sub { max-width: 44ch; font-size: 1.15rem; color: #cfd2d4; animation: surge .8s ease-out 2.1s both; }
 .hero-acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; animation: surge .8s ease-out 2.3s both; }
 
@@ -147,7 +142,6 @@ nav { margin-left: auto; }
   60%, 100% { filter: brightness(1); }
 }
 @keyframes corte { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -2% -10% 0); } }
-@keyframes lamina { 0% { left: 0; opacity: 1; } 92% { left: 100%; opacity: 1; } 100% { left: 100%; opacity: 0; } }
 @keyframes surge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 760px) {
@@ -445,5 +439,4 @@ html.anim .rv-card.visto { opacity: 1; transform: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html.anim .giz { clip-path: none; }
-  .navalha-linha::after { display: none; }
 }
