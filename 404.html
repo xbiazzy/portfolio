@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>
-  // Endereços que não existem dentro do site da CJB mostram a página 404 da própria CJB
+
   (function () {
     var p = location.pathname;
     if (/^\/cjb-estetica(\/|$)/i.test(p)) {
@@ -24,8 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Mesma identidade do site: azul-marinho, azul-aço e Plus Jakarta Sans.
-   Todos os caminhos começam com "/" porque esta página aparece em qualquer endereço que não existe. */
+
 :root{
   --bg:#0b1022; --bg-2:#101527; --surface:#151f38; --surface-2:#1b2945;
   --steel:#83acbd; --steel-light:#a8cddc;
@@ -45,14 +44,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--steel-light);outlin
 .skip:focus{left:16px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 16px;width:100%}
 
-/* Topo */
 header{border-bottom:1px solid var(--line);padding:16px 0;background:var(--bg);position:relative;z-index:2}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand img{height:40px;width:auto;display:block}
 .back{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .back:hover{color:var(--text)}
 
-/* Conteúdo */
 main{flex:1;position:relative;display:flex;align-items:center;padding:56px 0 72px;overflow:hidden}
 main::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
@@ -83,7 +80,6 @@ h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;letter-spacing:-.03em;line
 .links a{display:inline-block;color:var(--text);text-decoration:none;font-size:.92rem;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--line-strong);background:rgba(131,172,189,.06);transition:background-color .25s ease,border-color .25s ease}
 .links a:hover{background:rgba(131,172,189,.16);border-color:var(--steel-light)}
 
-/* Navegador animado: digita o endereço errado e mostra o 404 */
 .browser{background:var(--surface);border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden;animation:floatY 7s ease-in-out infinite}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg-2)}
@@ -106,7 +102,6 @@ h1{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;letter-spacing:-.03em;line
 .notfound b{display:block;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
 .notfound span{display:block;color:var(--muted);font-size:.9rem}
 
-/* Rodapé */
 footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:13px;position:relative;z-index:2;background:var(--bg)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
@@ -195,7 +190,6 @@ footer a:hover{color:var(--text)}
 <script>
   document.getElementById('ano').textContent = new Date().getFullYear();
 
-  // Digita no navegador o endereço que a pessoa tentou abrir (como texto, nunca como HTML)
   (function () {
     var el = document.getElementById('path');
     var tentativa = location.pathname || '/';

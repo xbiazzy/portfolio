@@ -1,10 +1,9 @@
-/* O Cavalheiro Barbearia — Camargo Tech & Design */
+
 (function () {
   'use strict';
   var raiz = document.documentElement;
   var menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Menu do celular */
   (function () {
     var btn = document.querySelector('.menu-btn');
     var menu = document.getElementById('menu');
@@ -23,7 +22,6 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
   })();
 
-  /* 2. Poste de barbeiro como barra de progresso da leitura */
   (function () {
     var barra = document.querySelector('.poste-progresso');
     if (!barra) return;
@@ -40,9 +38,8 @@
     atualizar();
   })();
 
-  /* 3. Hora de Ponta Grossa: letreiro aberto/fechado e "hoje" na tabela */
   (function () {
-    // 0 = domingo ... 6 = sábado; minutos desde 0h
+
     var horarios = { 1: [540, 1170], 2: [540, 1170], 3: [540, 1170], 4: [540, 1170], 5: [540, 1170], 6: [540, 1050] };
     var nomes = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
     function fmt(min) { var h = Math.floor(min / 60), m = min % 60; return h + 'h' + (m ? String(m).padStart(2, '0') : ''); }
@@ -82,7 +79,6 @@
     placa.hidden = false;
   })();
 
-  /* 4. Revelações: giz na lousa e espelhos de LED */
   (function () {
     var giz = document.querySelectorAll('.giz');
     var espelhos = document.querySelectorAll('[data-espelho]');
@@ -91,7 +87,7 @@
       return;
     }
     raiz.classList.add('anim');
-    // segurança: se algo falhar, tudo aparece depois de 4 s
+
     setTimeout(function () { giz.forEach(function (g) { g.classList.add('visto'); }); }, 4000);
 
     var obsGiz = new IntersectionObserver(function (ents) {
@@ -107,7 +103,7 @@
 
     var tocavel = window.matchMedia('(hover: none)').matches;
     if (tocavel) {
-      // celular: o espelho acende quando passa pelo meio da tela
+
       var obsEsp = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) { en.target.classList.toggle('aceso', en.isIntersecting); });
       }, { rootMargin: '-35% 0px -35% 0px' });
@@ -117,7 +113,7 @@
         e.addEventListener('mouseenter', function () { e.classList.add('aceso'); });
         e.addEventListener('mouseleave', function () { e.classList.remove('aceso'); });
       });
-      // o espelho grande do salão já entra aceso
+
       var alto = document.querySelector('.espelho-alto');
       if (alto) {
         var obsAlto = new IntersectionObserver(function (ents) {
@@ -128,7 +124,6 @@
     }
   })();
 
-  /* 5. Mapa do Google só depois do clique (privacidade) */
   (function () {
     var caixa = document.querySelector('[data-mapa]');
     var btn = document.querySelector('[data-mapa-btn]');
@@ -143,7 +138,7 @@
       caixa.appendChild(f);
     });
   })();
-  /* 6. Links internos sem "#" na barra de endereço */
+
   (function () {
     function irPara(id, foco) {
       var alvo = document.getElementById(id);
@@ -162,7 +157,7 @@
       if (!id) return;
       if (irPara(id, true)) e.preventDefault();
     });
-    // quem chega com um #endereco antigo: rola até lá e limpa a URL
+
     if (location.hash.length > 1) {
       var id = decodeURIComponent(location.hash.slice(1));
       history.replaceState(null, '', location.pathname + location.search);
@@ -170,7 +165,6 @@
     }
   })();
 
-  /* 7. Passos do agendamento acendem em sequência */
   (function () {
     var secao = document.querySelector('[data-agendar]');
     var passos = document.querySelectorAll('[data-passo]');
@@ -181,13 +175,13 @@
     }
     var empilhado = window.matchMedia('(max-width: 760px)').matches;
     if (empilhado) {
-      // celular: cada passo acende ao chegar no meio da tela e continua aceso
+
       var obs = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('ativo'); obs.unobserve(en.target); } });
       }, { rootMargin: '-40% 0px -40% 0px' });
       passos.forEach(function (p) { obs.observe(p); });
     } else {
-      // computador: 1, 2, 3 em sequência quando a seção aparece
+
       var obsS = new IntersectionObserver(function (ents) {
         if (!ents[0].isIntersecting) return;
         passos.forEach(function (p, i) { setTimeout(function () { p.classList.add('ativo'); }, 250 + i * 650); });
@@ -198,7 +192,6 @@
     setTimeout(function () { passos.forEach(function (p) { p.classList.add('ativo'); }); }, 12000);
   })();
 
-  /* 8. Botão "O que vai ser hoje?": leva até a lousa e chama atenção para a dica */
   (function () {
     var btn = document.querySelector('[data-ir-lousa]');
     var dica = document.querySelector('[data-lousa-dica]');
@@ -209,7 +202,6 @@
     });
   })();
 
-  /* 9. Carrossel de avaliações (só anda quando a pessoa clica ou arrasta) */
   (function () {
     var trilho = document.querySelector('[data-trilho]');
     if (!trilho) return;
@@ -241,7 +233,6 @@
     window.addEventListener('resize', atualizar);
     atualizar();
 
-    // cartão entra com um leve "flip" de comanda quando o carrossel aparece
     if (!menosMovimento && 'IntersectionObserver' in window) {
       raiz.classList.add('anim');
       var o = new IntersectionObserver(function (ents) {
@@ -253,7 +244,7 @@
       setTimeout(function () { [].forEach.call(cards, function (c) { c.classList.add('visto'); }); }, 5000);
     }
   })();
-  /* 10. Lousa interativa: toque num serviço e o preço ganha um círculo de giz */
+
   (function () {
     var itens = document.querySelectorAll('.lousa .lista > div');
     if (!itens.length) return;
@@ -290,7 +281,7 @@
       });
     });
   })();
-  /* 11. Abas da lousa: Equipe × Felipe Dutra (o giz apaga e reescreve) */
+
   (function () {
     var abas = [].slice.call(document.querySelectorAll('[data-aba]'));
     if (!abas.length) return;

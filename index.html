@@ -186,9 +186,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* =========================================
-           TOKENS
-           ========================================= */
+
         :root {
             --bg: #0b1022;
             --bg-2: #101527;
@@ -269,9 +267,6 @@
             80%, 100% { box-shadow: 0 0 0 10px rgba(168, 205, 220, 0); }
         }
 
-        /* =========================================
-           BOTÕES
-           ========================================= */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -290,16 +285,13 @@
         }
         .btn svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
         .btn:hover { transform: translateY(-2px); }
-        /* Botão no padrão do WhatsApp: verde oficial, ícone e texto brancos */
+
         .btn-wa { background: var(--wa); color: #fff; font-weight: 700; }
         .btn-wa:hover { background: #1ebe5d; }
         .btn-wa svg { width: 22px; height: 22px; }
         .btn-ghost { border-color: var(--line-strong); color: var(--text); background: rgba(131,172,189,.06); }
         .btn-ghost:hover { border-color: var(--steel-light); background: rgba(131,172,189,.14); }
 
-        /* =========================================
-           NAVBAR
-           ========================================= */
         .nav {
             position: fixed;
             top: 0; left: 0; right: 0;
@@ -377,9 +369,6 @@
         }
         .mobile-menu .btn { margin-top: 24px; font-size: 1.05rem; }
 
-        /* =========================================
-           HERO
-           ========================================= */
         .hero {
             position: relative;
             min-height: 100vh;
@@ -429,7 +418,6 @@
         .fade-in { opacity: 0; animation: fadeUp .9s var(--ease) forwards; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-        /* Mockup animado: site sendo montado + post no celular */
         .mock { position: relative; height: clamp(360px, 40vw, 500px); }
         .browser {
             position: absolute;
@@ -554,9 +542,6 @@
         .chip-b .ic { background: rgba(131,172,189,.2); color: var(--steel-light); }
         @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
 
-        /* =========================================
-           DIVISOR DE PARTE
-           ========================================= */
         .part-head {
             display: grid;
             grid-template-columns: auto 1fr;
@@ -574,13 +559,11 @@
         }
         .part-head h2 { margin-bottom: 12px; }
 
-        /* Reveal ao rolar */
         .js .rv { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
         .js .rv-l { opacity: 0; transform: translateX(-48px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
         .js .rv-r { opacity: 0; transform: translateX(48px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0s); }
         .js .rv.in, .js .rv-l.in, .js .rv-r.in { opacity: 1; transform: none; }
 
-        /* Card com brilho que segue o mouse */
         .card {
             position: relative;
             background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
@@ -615,9 +598,6 @@
         .icon svg { width: 28px; height: 28px; fill: currentColor; }
         .card:hover .icon { transform: rotate(-8deg) scale(1.08); background: rgba(131,172,189,.22); }
 
-        /* =========================================
-           PARTE 01 – SITES
-           ========================================= */
         .sites { background: radial-gradient(ellipse at top, rgba(35,54,82,.55), transparent 60%), var(--bg); }
         .site-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
         .site-grid p { font-size: .98rem; }
@@ -683,15 +663,11 @@
         .checks li { display: flex; gap: 14px; align-items: flex-start; font-weight: 600; }
         .checks svg { width: 26px; height: 26px; flex-shrink: 0; fill: var(--bg); background: var(--steel); border-radius: 50%; padding: 5px; }
 
-        /* =========================================
-           PARTE 02 – REDES SOCIAIS E MARKETING
-           ========================================= */
         .social { background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%); border-top: 1px solid var(--line); }
         .block + .block { margin-top: clamp(80px, 10vw, 130px); }
         .block-head { max-width: 760px; margin-bottom: 44px; }
         .block-head h3 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); letter-spacing: -0.03em; margin-bottom: 14px; }
 
-        /* Sprints */
         .timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
         .timeline::before, .timeline::after {
             content: '';
@@ -730,7 +706,6 @@
             color: var(--text);
         }
 
-        /* Vídeos + organização lado a lado */
         .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
         .duo .card h3 { font-size: 1.7rem; margin-bottom: 12px; }
         .pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 18px; }
@@ -759,7 +734,6 @@
         .tree b { display: block; font-size: 1.02rem; }
         .tree span { font-size: .92rem; color: var(--muted); }
 
-        /* Tráfego pago */
         .ads { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
         .bar-row + .bar-row { margin-top: 22px; }
         .bar-label { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 8px; }
@@ -774,7 +748,6 @@
         .roi b { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; }
         .roi span { color: var(--muted); font-weight: 600; }
 
-        /* Marca e materiais */
         .brand-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: start; }
         .brand-grid .card { padding: 0; }
         .brand-body { padding: 26px 26px 30px; }
@@ -792,10 +765,6 @@
         }
         .warn b { color: #ffc457; }
 
-
-        /* =========================================
-           CENAS ANIMADAS (substituem as imagens)
-           ========================================= */
         .scene {
             position: relative;
             overflow: hidden;
@@ -817,7 +786,6 @@
         .scene > * { position: relative; }
         .js .scene:not(.play) *, .js .scene:not(.play) *::before, .js .scene:not(.play) *::after { animation-play-state: paused !important; }
 
-        /* ---- Edição de vídeo ---- */
         .vid {
             margin-top: 28px;
             border-radius: 18px;
@@ -900,7 +868,6 @@
         .tl-head::before { content: ''; position: absolute; top: -6px; left: -5px; border: 6px solid transparent; border-top-color: #ff5a7a; }
         @keyframes head { from { left: 0; } to { left: 100%; } }
 
-        /* ---- Painel de anúncios ---- */
         .ads-dash { border-radius: 22px; border: 1px solid var(--line-strong); padding: clamp(18px, 2.5vw, 26px); box-shadow: 0 30px 70px rgba(0,0,0,.45); }
         .dash-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
         .live { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: .9rem; }
@@ -954,10 +921,8 @@
         .toast .ic svg { width: 16px; height: 16px; fill: currentColor; }
         @keyframes toastIn { 0%, 50% { opacity: 0; transform: translateY(16px); } 56%, 88% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: translateY(-6px); } }
 
-        /* ---- Cenas dos cards de marca ---- */
         .mini-scene { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--line); display: grid; place-items: center; }
 
-        /* Branding: logo sendo desenhado + cores + tipografia */
         .brand-board { display: grid; grid-template-columns: auto auto; gap: 18px 22px; align-items: center; }
         .logo-draw { width: clamp(84px, 9vw, 104px); grid-row: span 2; }
         .logo-draw circle, .logo-draw path { fill: none; stroke: var(--steel-light); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 7s var(--ease) infinite; }
@@ -975,7 +940,6 @@
         .type-sample b { font-size: 2rem; font-weight: 800; line-height: 1; }
         .type-sample span { font-size: .75rem; color: var(--muted); font-weight: 600; }
 
-        /* INPI: documento recebendo o selo */
         .doc {
             width: 46%;
             aspect-ratio: 3 / 4;
@@ -1018,7 +982,6 @@
             96%, 100% { opacity: 0; transform: scale(1) rotate(-12deg); }
         }
 
-        /* Impressos: cartão girando + folders flutuando */
         .print { position: relative; width: 80%; height: 76%; perspective: 800px; }
         .flyer { position: absolute; width: 34%; aspect-ratio: 3 / 4; border-radius: 8px; background: #eef2f8; box-shadow: 0 16px 34px rgba(0,0,0,.45); padding: 8px; display: grid; align-content: start; gap: 5px; }
         .flyer .fh { height: 38%; border-radius: 5px; background: linear-gradient(150deg, #233652, #83acbd); }
@@ -1037,9 +1000,6 @@
         .bcard .back i { width: 34%; height: 34%; border-radius: 50%; border: 3px solid #101527; }
         @keyframes flip { 0%, 35% { transform: rotateY(0); } 50%, 85% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
 
-        /* =========================================
-           NÚMEROS
-           ========================================= */
         .stats {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -1053,9 +1013,6 @@
         .stat b { display: block; font-size: clamp(2.6rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin-bottom: 8px; }
         .stat span { color: var(--muted); font-weight: 600; }
 
-        /* =========================================
-           CLIENTES
-           ========================================= */
         .clients { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 44px; }
         .client {
             background: #fff;
@@ -1069,7 +1026,7 @@
         }
         .client, .js .client.rv.in { transition: transform .45s var(--ease), box-shadow .45s ease, opacity .9s var(--ease); }
         .client:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(0,0,0,.45); }
-        /* Caixa fixa: todo logo ocupa a mesma área, centralizado */
+
         .client .logo {
             width: 100%;
             height: 88px;
@@ -1084,9 +1041,6 @@
         .client .svc-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: auto; padding-top: 14px; }
         .client .svc-tags span { font-size: .74rem; font-weight: 700; color: #233652; background: #e8f0f5; border: 1px solid #c9dbe5; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 
-        /* =========================================
-           FAQ
-           ========================================= */
         .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
         .acc-item { border-bottom: 1px solid var(--line); }
         .acc-item:first-child { border-top: 1px solid var(--line); }
@@ -1133,9 +1087,6 @@
         .acc-panel > div { overflow: hidden; }
         .acc-panel p { padding: 0 56px 24px 0; }
 
-        /* =========================================
-           CTA FINAL / RODAPÉ
-           ========================================= */
         .cta-box {
             position: relative;
             text-align: center;
@@ -1233,7 +1184,6 @@
         .to-top:hover { background: rgba(131,172,189,.14); }
         .to-top svg { width: 14px; height: 14px; fill: currentColor; }
 
-        /* Botões flutuantes */
         .wa-float {
             position: fixed;
             right: 22px; bottom: 22px;
@@ -1259,9 +1209,6 @@
             transform-origin: left;
         }
 
-        /* =========================================
-           RESPONSIVO
-           ========================================= */
         @media (max-width: 1080px) {
             .nav-links, .nav .btn { display: none; }
             .nav-toggle { display: block; }
@@ -1302,8 +1249,7 @@
             .footer-grid { grid-template-columns: 1fr; }
             .footer-bottom { padding-bottom: 90px; }
         }
-        /* Quem pediu "reduzir movimento" no celular ainda vê as animações,
-           só sem os movimentos grandes (flutuar, deslizar, parallax) */
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .orb, .browser, .phone, .float-chip, .mini-phone, .flyer, .cta-box::before { animation: none !important; }
@@ -1324,7 +1270,6 @@
 
     <div class="progress" id="progress"></div>
 
-    <!-- MENU -->
     <nav class="nav" id="nav" aria-label="Principal">
         <div class="wrap">
             <a href="#topo" class="nav-logo" aria-label="Camargo Tech & Design, voltar ao início"><img src="logo-camargo.png" alt="Camargo Tech & Design" width="624" height="255" fetchpriority="high"></a>
@@ -1350,7 +1295,6 @@
         <a href="https://wa.me/5542998621712" class="btn btn-wa" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
     </div>
 
-    <!-- HERO -->
     <header class="hero" id="topo">
         <div class="orb o1"></div>
         <div class="orb o2"></div>
@@ -1393,7 +1337,6 @@
     </header>
 
     <main>
-        <!-- ===================== PARTE 01: SITES ===================== -->
         <section class="sites" id="sites">
             <div class="wrap">
                 <div class="part-head">
@@ -1449,7 +1392,6 @@
             </div>
         </section>
 
-        <!-- ===================== PARTE 02: REDES SOCIAIS E MARKETING ===================== -->
         <section class="social" id="redes-sociais">
             <div class="wrap">
                 <div class="part-head">
@@ -1461,7 +1403,6 @@
                     </div>
                 </div>
 
-                <!-- Gestão de redes -->
                 <div class="block">
                     <div class="block-head rv">
                         <h3>Gestão de redes sociais em ciclos (sprints)</h3>
@@ -1496,7 +1437,6 @@
                     <p class="result rv">Resultado: <span class="grad-text">organização total e zero estresse</span> para você.</p>
                 </div>
 
-                <!-- Vídeos + Organização -->
                 <div class="block duo" id="videos">
                     <article class="card rv-l">
                         <div class="icon"><svg viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
@@ -1538,7 +1478,6 @@
                     </article>
                 </div>
 
-                <!-- Tráfego pago -->
                 <div class="block ads" id="trafego-pago">
                     <div class="rv-l">
                         <div class="block-head" style="margin-bottom:28px">
@@ -1583,7 +1522,6 @@
                     </div>
                 </div>
 
-                <!-- Marca e materiais -->
                 <div class="block" id="marca">
                     <div class="block-head rv">
                         <h3>Marca e materiais</h3>
@@ -1647,7 +1585,6 @@
             </div>
         </section>
 
-        <!-- NÚMEROS + CLIENTES -->
         <section id="clientes">
             <div class="wrap">
                 <div class="stats rv">
@@ -1674,7 +1611,6 @@
             </div>
         </section>
 
-        <!-- FAQ -->
         <section id="faq" style="padding-top:0">
             <div class="wrap faq-wrap">
                 <div class="rv">
@@ -1715,7 +1651,6 @@
             </div>
         </section>
 
-        <!-- CTA FINAL -->
         <section id="contato" style="padding-top:0">
             <div class="wrap">
                 <div class="cta-box rv">
@@ -1792,11 +1727,10 @@
     <script>
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Título do hero entrando palavra por palavra
         (function () {
             const h1 = document.getElementById('heroTitle');
             let i = 0;
-            // Cada palavra vira um span animado; palavras do trecho em degradê recebem o degradê nelas mesmas
+
             const wrapWords = (node, grad) => {
                 [...node.childNodes].forEach(child => {
                     if (child.nodeType === 3) {
@@ -1821,7 +1755,6 @@
             wrapWords(h1);
         })();
 
-        // Menu fixo, barra de progresso e link ativo
         const nav = document.getElementById('nav');
         const progress = document.getElementById('progress');
         const links = [...document.querySelectorAll('.nav-links a')];
@@ -1838,7 +1771,6 @@
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
 
-        // Menu mobile
         const navToggle = document.getElementById('navToggle');
         const mobileMenu = document.getElementById('mobileMenu');
         const setMenu = (open) => {
@@ -1850,7 +1782,6 @@
         navToggle.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
         mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-        // Contadores animados
         const runCount = (el) => {
             const target = parseFloat(el.dataset.target);
             const dec = parseInt(el.dataset.decimals || '0', 10);
@@ -1866,7 +1797,6 @@
             requestAnimationFrame(tick);
         };
 
-        // Revelar elementos ao rolar
         const io = new IntersectionObserver((entries) => {
             entries.forEach(e => {
                 if (!e.isIntersecting) return;
@@ -1877,7 +1807,6 @@
         }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
         document.querySelectorAll('.rv, .rv-l, .rv-r, #timeline, #adsCase').forEach(el => io.observe(el));
 
-        // Cenas animadas só rodam quando estão na tela
         const liveEls = [...document.querySelectorAll('[data-live]')];
         const sceneIO = new IntersectionObserver((entries) => {
             entries.forEach(e => e.target.classList.toggle('play', e.isIntersecting));
@@ -1897,7 +1826,6 @@
             }, 1000);
         }
 
-        // Brilho que segue o mouse nos cards
         document.querySelectorAll('.card').forEach(card => {
             card.addEventListener('pointermove', (e) => {
                 const r = card.getBoundingClientRect();
@@ -1906,12 +1834,10 @@
             });
         });
 
-        // Curtidas subindo no post do hero
         const likes = document.getElementById('likes');
         let n = 1284;
         setInterval(() => { n += Math.floor(Math.random() * 4) + 1; likes.textContent = n.toLocaleString('pt-BR'); }, 900);
 
-        // Links internos rolam até a seção sem mostrar "#secao" no endereço
         document.querySelectorAll('a[href^="#"]').forEach(a => {
             a.addEventListener('click', (e) => {
                 const id = a.getAttribute('href');
@@ -1922,17 +1848,15 @@
                 else target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
             });
         });
-        // Se alguém abrir um link antigo com "#secao", vai até a seção e limpa o endereço
+
         if (location.hash) {
             const t = document.querySelector(location.hash);
             if (t) setTimeout(() => t.scrollIntoView(), 50);
             history.replaceState(null, '', location.pathname + location.search);
         }
 
-        // Voltar ao topo
         document.getElementById('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 
-        // Perguntas frequentes
         document.querySelectorAll('.acc-btn').forEach(btn => {
             btn.addEventListener('click', () => {
                 const item = btn.parentElement;
