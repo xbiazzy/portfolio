@@ -143,4 +143,144 @@
       caixa.appendChild(f);
     });
   })();
+  /* 6. Links internos sem "#" na barra de endereço */
+  (function () {
+    function irPara(id, foco) {
+      var alvo = document.getElementById(id);
+      if (!alvo) return false;
+      alvo.scrollIntoView({ behavior: menosMovimento ? 'auto' : 'smooth', block: 'start' });
+      if (foco) {
+        if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+        alvo.focus({ preventScroll: true });
+      }
+      return true;
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      if (irPara(id, true)) e.preventDefault();
+    });
+    // quem chega com um #endereco antigo: rola até lá e limpa a URL
+    if (location.hash.length > 1) {
+      var id = decodeURIComponent(location.hash.slice(1));
+      history.replaceState(null, '', location.pathname + location.search);
+      window.addEventListener('load', function () { irPara(id, false); });
+    }
+  })();
+
+  /* 7. Passos do agendamento acendem em sequência */
+  (function () {
+    var secao = document.querySelector('[data-agendar]');
+    var passos = document.querySelectorAll('[data-passo]');
+    if (!secao || !passos.length) return;
+    if (menosMovimento || !('IntersectionObserver' in window)) {
+      passos.forEach(function (p) { p.classList.add('ativo'); });
+      return;
+    }
+    var empilhado = window.matchMedia('(max-width: 760px)').matches;
+    if (empilhado) {
+      // celular: cada passo acende ao chegar no meio da tela e continua aceso
+      var obs = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('ativo'); obs.unobserve(en.target); } });
+      }, { rootMargin: '-40% 0px -40% 0px' });
+      passos.forEach(function (p) { obs.observe(p); });
+    } else {
+      // computador: 1, 2, 3 em sequência quando a seção aparece
+      var obsS = new IntersectionObserver(function (ents) {
+        if (!ents[0].isIntersecting) return;
+        passos.forEach(function (p, i) { setTimeout(function () { p.classList.add('ativo'); }, 250 + i * 650); });
+        obsS.disconnect();
+      }, { threshold: .35 });
+      obsS.observe(secao);
+    }
+    setTimeout(function () { passos.forEach(function (p) { p.classList.add('ativo'); }); }, 12000);
+  })();
+
+  /* 8. Comanda: o cliente escolhe o serviço e vê duração e valor */
+  (function () {
+    var caixa = document.querySelector('[data-comanda]');
+    if (!caixa) return;
+    var chips = caixa.querySelectorAll('.chip');
+    var campos = {
+      servico: caixa.querySelector('[data-c-servico]'),
+      tempo: caixa.querySelector('[data-c-tempo]'),
+      preco: caixa.querySelector('[data-c-preco]'),
+      btn: caixa.querySelector('[data-c-btn]')
+    };
+    function trocar(el, txt) {
+      if (!el || el.textContent === txt) return;
+      el.textContent = txt;
+      el.classList.remove('troca'); void el.offsetWidth; el.classList.add('troca');
+    }
+    function escolher(chip, foco) {
+      chips.forEach(function (c) {
+        var sel = c === chip;
+        c.setAttribute('aria-checked', sel ? 'true' : 'false');
+        c.tabIndex = sel ? 0 : -1;
+      });
+      if (foco) chip.focus();
+      var s = chip.getAttribute('data-servico');
+      trocar(campos.servico, s);
+      trocar(campos.tempo, chip.getAttribute('data-tempo'));
+      trocar(campos.preco, 'R$ ' + chip.getAttribute('data-preco'));
+      if (campos.btn) campos.btn.textContent = 'Agendar ' + s.charAt(0).toLowerCase() + s.slice(1);
+    }
+    chips.forEach(function (c, i) {
+      c.tabIndex = c.getAttribute('aria-checked') === 'true' ? 0 : -1;
+      c.addEventListener('click', function () { escolher(c, false); });
+      c.addEventListener('keydown', function (e) {
+        var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        escolher(chips[(i + d + chips.length) % chips.length], true);
+      });
+    });
+  })();
+
+  /* 9. Carrossel de avaliações (só anda quando a pessoa clica ou arrasta) */
+  (function () {
+    var trilho = document.querySelector('[data-trilho]');
+    if (!trilho) return;
+    var ant = document.querySelector('[data-ant]');
+    var prox = document.querySelector('[data-prox]');
+    var cont = document.querySelector('[data-contador]');
+    var cards = trilho.children;
+    function passo() { var c = cards[0]; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0) : trilho.clientWidth; }
+    function porTela() { return Math.max(1, Math.round(trilho.clientWidth / passo())); }
+    function atualizar() {
+      var max = trilho.scrollWidth - trilho.clientWidth - 2;
+      if (ant) ant.disabled = trilho.scrollLeft <= 2;
+      if (prox) prox.disabled = trilho.scrollLeft >= max;
+      if (cont) {
+        var primeiro = Math.round(trilho.scrollLeft / passo()) + 1;
+        var ultimo = Math.min(cards.length, primeiro + porTela() - 1);
+        cont.textContent = (primeiro === ultimo ? primeiro : primeiro + '–' + ultimo) + ' de ' + cards.length;
+      }
+    }
+    function mover(d) { trilho.scrollBy({ left: d * passo() * porTela(), behavior: menosMovimento ? 'auto' : 'smooth' }); }
+    if (ant) ant.addEventListener('click', function () { mover(-1); });
+    if (prox) prox.addEventListener('click', function () { mover(1); });
+    trilho.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
+    });
+    var t;
+    trilho.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(atualizar, 60); }, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+
+    // cartão entra com um leve "flip" de comanda quando o carrossel aparece
+    if (!menosMovimento && 'IntersectionObserver' in window) {
+      raiz.classList.add('anim');
+      var o = new IntersectionObserver(function (ents) {
+        if (!ents[0].isIntersecting) return;
+        [].forEach.call(cards, function (c, i) { setTimeout(function () { c.classList.add('visto'); }, i * 90); });
+        o.disconnect();
+      }, { threshold: .25 });
+      o.observe(trilho);
+      setTimeout(function () { [].forEach.call(cards, function (c) { c.classList.add('visto'); }); }, 5000);
+    }
+  })();
 })();
