@@ -294,12 +294,15 @@ html.anim .passos li:not(.ativo) { opacity: .55; }
 .galeria .espelho { aspect-ratio: 1; }
 .galeria .g-largo { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; min-height: 0; }
 .galeria .g-largo img { position: absolute; inset: 0; }
+.galeria .g-faixa { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.galeria .g-faixa img { object-position: 50% 45%; }
 .insta { margin: 2rem 0 0; color: #c5c9cb; }
 .insta a { color: var(--azul-claro); font-weight: 600; }
 @media (max-width: 760px) {
   .galeria { grid-template-columns: 1fr 1fr; gap: 10px; }
   .galeria .g-largo { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 5; }
-  .galeria .espelho:last-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+  .galeria .g-mob-largo { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+  .galeria .g-faixa { aspect-ratio: 4 / 3; }
 }
 
 /* 14. Prêmio */
