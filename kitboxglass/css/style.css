@@ -117,13 +117,47 @@ p { margin: 0 0 1em; }
 .obra-numero span { font-weight: 900; font-stretch: 125%; font-size: clamp(6rem, 18vw, 12rem); line-height: .85; color: var(--perfil); }
 .obra p { max-width: 54ch; color: var(--grafite); }
 
-.avaliacoes { padding: clamp(3.5rem, 8vw, 6rem) 0; }
-.nota-grande { display: flex; align-items: center; gap: .7rem; color: var(--grafite); }
-.nota-grande .estrelas svg { width: 26px; height: 26px; }
-.elogios { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 0; }
-.elogios li { padding: 1.1rem 0; border-bottom: 1.5px solid #c5d1cd; max-width: 60ch; }
-.elogios strong { font-family: var(--display); font-stretch: 112%; font-size: 1.2rem; margin-right: .35rem; }
-.avaliacoes-acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+.avaliacoes { padding: clamp(3.5rem, 8vw, 6rem) 0; overflow: hidden; }
+.aval-topo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: 2rem; }
+.aval-topo h2 { margin: 0; }
+.nota-google { display: inline-flex; align-items: center; gap: .8rem; text-decoration: none; background: var(--branco); border: 1.5px solid #d4dcda; border-radius: 12px; padding: .75rem 1.1rem; transition: transform .3s, box-shadow .3s; }
+.nota-google:hover { transform: translateY(-3px) rotate(-1deg); box-shadow: 0 8px 20px rgba(27, 29, 29, .12); }
+.nota-google .g-logo { width: 30px; height: 30px; }
+.nota-info { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; color: #5f6368; line-height: 1.35; font-family: Roboto, Arial, system-ui, sans-serif; }
+.nota-info .estrelas { color: #fbbc04; }
+.nota-info .estrelas svg { width: 18px; height: 18px; }
+.rv-stars { color: #fbbc04; letter-spacing: .06em; margin: 0; font-size: 1.05rem; line-height: 1; }
+.carrossel { position: relative; }
+.rv-trilho { list-style: none; margin: 0; padding: .6rem .2rem 1.4rem; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * 18px) / 3); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-width: none; }
+.rv-trilho::-webkit-scrollbar { display: none; }
+.rv-trilho:focus-visible { outline: 3px solid var(--aresta); outline-offset: 4px; border-radius: 12px; }
+.rv-card { scroll-snap-align: start; display: flex; }
+.rv-card article { flex: 1; background: var(--branco); border-radius: 14px; padding: 1.3rem 1.3rem 1.4rem; box-shadow: 0 1px 3px rgba(60, 64, 67, .2), 0 2px 10px rgba(60, 64, 67, .12); font-family: Roboto, Arial, system-ui, sans-serif; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), box-shadow .3s; }
+.rv-card article:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 14px 30px rgba(27, 29, 29, .18), 0 0 0 2px var(--trena); }
+.rv-card header { display: flex; align-items: center; gap: .75rem; margin-bottom: .8rem; }
+.rv-av { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; font-size: 1.1rem; }
+.av1 { background: #1a73e8; } .av2 { background: #a142f4; } .av3 { background: #d93025; }
+.av4 { background: #12b5cb; } .av5 { background: #e8710a; } .av6 { background: #188038; }
+.rv-who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.rv-who b { font-weight: 600; font-size: .98rem; color: #202124; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-who span { font-size: .8rem; color: #70757a; }
+.rv-card .g-logo { width: 22px; height: 22px; margin-left: auto; flex: none; }
+.rv-card .rv-stars { margin-bottom: .7rem; }
+.rv-card p:last-child { margin: 0; font-size: .97rem; line-height: 1.55; color: #3c4043; }
+.js .rv-card { opacity: 0; transform: translateX(60px) skewX(-8deg); transition: opacity .5s ease, transform .7s cubic-bezier(.2, .9, .2, 1); }
+.js .rv-card.visto { opacity: 1; transform: none; }
+.js .rv-card.visto .rv-stars { animation: estrela-brilho .9s ease .3s both; }
+@keyframes estrela-brilho { 0% { clip-path: inset(0 100% 0 0); } 100% { clip-path: inset(0 0 0 0); } }
+.carrossel-controles { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: .4rem; }
+.seta { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--perfil); background: transparent; color: var(--perfil); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+.seta svg { width: 22px; height: 22px; }
+.seta:hover { background: var(--perfil); color: var(--branco); }
+.seta:active { transform: scale(.9); }
+.seta:disabled { opacity: .3; cursor: default; background: transparent; color: var(--perfil); }
+.contador { margin: 0; min-width: 6.5rem; text-align: center; font-family: var(--display); font-weight: 600; color: var(--grafite); font-variant-numeric: tabular-nums; }
+.avaliacoes-acoes { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+@media (max-width: 960px) { .rv-trilho { grid-auto-columns: calc((100% - 18px) / 2); } }
+@media (max-width: 600px) { .rv-trilho { grid-auto-columns: 86%; gap: 14px; } }
 
 .orcamento { padding: 0 0 clamp(3.5rem, 8vw, 6rem); }
 .pedido { background: var(--branco); border: 2px solid var(--perfil); padding: clamp(1.4rem, 4vw, 2.6rem); max-width: 760px; }
@@ -248,30 +282,28 @@ p { margin: 0 0 1em; }
 .js .hero-acoes.entra { animation-delay: .95s; }
 .js .nota.entra { animation-delay: 1.1s; }
 @keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.js .nota .estrelas svg, .js .nota-grande.visivel .estrelas svg { animation: estrela .5s cubic-bezier(.3, 1.6, .5, 1) both; }
-.js .nota-grande .estrelas svg { transform: scale(0); }
-.js .estrelas svg:nth-child(1) { animation-delay: 1.2s; }
-.js .estrelas svg:nth-child(2) { animation-delay: 1.3s; }
-.js .estrelas svg:nth-child(3) { animation-delay: 1.4s; }
-.js .estrelas svg:nth-child(4) { animation-delay: 1.5s; }
-.js .estrelas svg:nth-child(5) { animation-delay: 1.6s; }
-.js .nota-grande.visivel .estrelas svg:nth-child(1) { animation-delay: .2s; }
-.js .nota-grande.visivel .estrelas svg:nth-child(2) { animation-delay: .3s; }
-.js .nota-grande.visivel .estrelas svg:nth-child(3) { animation-delay: .4s; }
-.js .nota-grande.visivel .estrelas svg:nth-child(4) { animation-delay: .5s; }
-.js .nota-grande.visivel .estrelas svg:nth-child(5) { animation-delay: .6s; }
+.js .nota .estrelas svg, .js .nota .estrelas svg:nth-child(1) { animation-delay: 1.2s; }
+.js .nota .estrelas svg:nth-child(2) { animation-delay: 1.3s; }
+.js .nota .estrelas svg:nth-child(3) { animation-delay: 1.4s; }
+.js .nota .estrelas svg:nth-child(4) { animation-delay: 1.5s; }
+.js .nota .estrelas svg:nth-child(5) { animation-delay: 1.6s; }
 @keyframes estrela { from { transform: scale(0) rotate(-90deg); } to { transform: none; } }
 
-.js .porta { display: block; border: 6px solid var(--perfil); background: linear-gradient(100deg, rgba(214, 230, 224, .55), rgba(214, 230, 224, .25) 40%, rgba(255, 255, 255, .5) 55%, rgba(214, 230, 224, .3)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); animation: desliza 1.5s cubic-bezier(.6, 0, .2, 1) .5s both; }
+.js .porta { display: block; transform: none; border: 6px solid var(--perfil); background: linear-gradient(100deg, rgba(214, 230, 224, .55), rgba(214, 230, 224, .25) 40%, rgba(255, 255, 255, .5) 55%, rgba(214, 230, 224, .3)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }
+.js .hero-foto.ativo .porta { animation: desliza 1.5s cubic-bezier(.6, 0, .2, 1) .3s both; }
 @keyframes desliza { 0% { transform: translateX(0); opacity: 1; visibility: visible; } 80% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; visibility: hidden; } }
-.js .cotado img { animation: foto-entra 1.5s cubic-bezier(.6, 0, .2, 1) .5s both; }
+.js .cotado img { filter: saturate(.3) brightness(1.15); }
+.js .hero-foto.ativo .cotado img { animation: foto-entra 1.5s cubic-bezier(.6, 0, .2, 1) .5s both; }
 @keyframes foto-entra { from { filter: saturate(.3) brightness(1.15); } to { filter: none; } }
-.js .reflexo::before { animation: reflete 7s ease-in-out 2.4s infinite; }
+.js .hero-foto.ativo .reflexo::before { animation: reflete 7s ease-in-out 2.2s infinite; }
 @keyframes reflete { 0% { left: -60%; } 22% { left: 130%; } 100% { left: 130%; } }
-.js .cota i { animation: abre 1s cubic-bezier(.2, .7, .2, 1) 1.8s both; }
+.js .cota i { transform: var(--eixo); }
+.js .cota b { opacity: 0; }
+.js .hero-foto.ativo .cota i { animation: abre 1s cubic-bezier(.2, .7, .2, 1) 1.5s both; }
 .js .cota-h i { --eixo: scaleX(0); }
-.js .cota-v i { --eixo: scaleY(0); animation-delay: 2.05s; }
-.js .cota b { animation: aparece .4s ease 2.6s both; }
+.js .cota-v i { --eixo: scaleY(0); }
+.js .hero-foto.ativo .cota-v i { animation-delay: 1.75s; }
+.js .hero-foto.ativo .cota b { animation: aparece .4s ease 2.3s both; }
 @keyframes abre { from { transform: var(--eixo); } to { transform: none; } }
 
 .js .revela { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
@@ -312,9 +344,6 @@ p { margin: 0 0 1em; }
 .js .galeria.revela-filhos.visivel > figure:nth-child(4)::before { animation-delay: .36s; }
 @keyframes perfil-passa { 0% { left: 0; transform: none; } 99% { left: calc(100% - 6px); transform: none; } 100% { left: calc(100% - 6px); transform: translateX(10px); } }
 
-.js .elogios li { border-bottom-color: transparent; position: relative; }
-.js .elogios li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: #c5d1cd; transform: scaleX(0); transform-origin: left; transition: transform .8s ease .3s; }
-.js .elogios.visivel li::after { transform: none; }
 
 .obra-numero span { display: inline-block; font-variant-numeric: tabular-nums; }
 .obra-numero span.trocou { animation: troca .18s ease; }
@@ -327,9 +356,12 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .titulo-anima .p, .js .entra, .js .revela, .js .revela-filhos > *, .js .dia { opacity: 1 !important; transform: none !important; }
   .js .titulo-anima .p:nth-child(8), .js .titulo-anima .p:nth-child(9) { background-size: 100% .16em; }
-  .js .nota-grande .estrelas svg { transform: none; }
   .js .porta { display: none; }
+  .js .cotado img { filter: none; }
+  .js .cota i { transform: none; }
+  .js .cota b { opacity: 1; }
+  .js .rv-card { opacity: 1 !important; transform: none !important; }
   .js .porta-revela img, .js .galeria.revela-filhos > figure img { clip-path: none; }
   .js .porta-revela::before, .js .galeria.revela-filhos > figure::before { display: none; }
-  .js .dias li::after, .js .servico::before, .js .elogios li::after { transform: none; }
+  .js .dias li::after, .js .servico::before { transform: none; }
 }
