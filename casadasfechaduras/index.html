@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
 <link rel="preload" href="fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=4">
 
 <script type="application/ld+json">
 {
@@ -62,38 +62,96 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="previa">Prévia feita pela Camargo Tech &amp; Design para o Chaveiro Casa das Fechaduras. Textos, fotos e cores podem ser ajustados com vocês.</div>
 
-<header class="topo">
+<header class="topo" data-topo>
   <div class="container topo-linha">
     <a href="#inicio" class="marca" aria-label="Chaveiro Casa das Fechaduras, início">
       <svg class="marca-icone" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 12l24 18" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path class="marca-c" d="M41 31a12 12 0 1 0 0 14" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
       <span><b>Casa das Fechaduras</b><small>Chaveiro especializado</small></span>
     </a>
-    <nav class="menu" aria-label="Menu principal">
+    <nav class="menu" id="menu" aria-label="Menu principal" data-menu>
       <a href="#servicos">Serviços</a>
+      <a href="#pedido">Orçamento</a>
       <a href="#trabalhos">Trabalhos</a>
       <a href="#loja">Onde estamos</a>
+      <a class="menu-whats" href="https://wa.me/5542999077777?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20preciso%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
     </nav>
     <a class="btn btn-ambar btn-topo" href="https://wa.me/5542999077777?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20preciso%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-menu-botao><span></span><span></span><span></span><span class="sr">Abrir menu</span></button>
   </div>
 </header>
 
 <main id="conteudo">
   <section class="hero" id="inicio">
+    <div class="hero-brilho" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-texto">
         <p class="status" data-status hidden><span class="status-luz" aria-hidden="true"></span><span data-status-texto></span></p>
-        <h1>Perdeu a chave do carro? A gente faz outra.</h1>
-        <p class="hero-sub">Chave codificada, chave reserva, controles e módulos, feitos e programados aqui no Centro de Ponta Grossa. Mais de 18 anos de chaveiro automotivo.</p>
+        <h1 class="hero-titulo"><span>Perdeu a chave</span> <span>do carro?</span> <span>A gente faz outra.</span></h1>
+        <p class="hero-sub">Chave codificada, chave reserva, controles e módulos, feitos e programados aqui no Centro de Ponta Grossa.</p>
         <div class="hero-acoes">
-          <a class="btn btn-ambar" href="#pedido">Fazer orçamento no WhatsApp</a>
-          <a class="btn btn-contorno" href="tel:+5542999077777">Ligar (42) 99907-7777</a>
+          <a class="btn btn-ambar btn-grande" href="#pedido">Fazer orçamento</a>
+          <a class="btn btn-contorno btn-grande" href="tel:+5542999077777">Ligar agora</a>
         </div>
-        <p class="hero-nota"><span class="estrelas" aria-hidden="true">★★★★★</span> Nota 4,7 no Google, com 246 avaliações</p>
+        <dl class="numeros">
+          <div><dt>anos de chaveiro</dt><dd><span data-conta="18">18</span>+</dd></div>
+          <div><dt>nota no Google</dt><dd><span data-conta="4.7" data-casas="1">4,7</span><span class="estrela" aria-hidden="true">★</span></dd></div>
+          <div><dt>avaliações</dt><dd><span data-conta="246">246</span></dd></div>
+        </dl>
       </div>
-      <figure class="hero-foto">
-        <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEEQ2LD4ujpiF9dUU8rKY-TGN8TPbZrfKKaEVToqLffaav6s7o17qzq5bNt5zOZB5ivKvb5fhy4hJraCRtxrveLnZI1KGInyBVlmDIISwyI2v8SJAHnNS696pKRuHdRadsUyaTfC9N334p=w900-h1100-k-no" alt="Fachada do Chaveiro Casa das Fechaduras, com a placa Chaves Codificadas e um carro dentro da loja" width="900" height="1100" fetchpriority="high">
-        <figcaption>Av. Bonifácio Vilela, 113, com estacionamento</figcaption>
-      </figure>
+
+      <div class="hero-visual">
+        <figure class="hero-foto">
+          <img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QEEQ2LD4ujpiF9dUU8rKY-TGN8TPbZrfKKaEVToqLffaav6s7o17qzq5bNt5zOZB5ivKvb5fhy4hJraCRtxrveLnZI1KGInyBVlmDIISwyI2v8SJAHnNS696pKRuHdRadsUyaTfC9N334p=w900-h1100-k-no" alt="Fachada do Chaveiro Casa das Fechaduras, com a placa Chaves Codificadas e um carro dentro da loja" width="900" height="1100" fetchpriority="high">
+          <figcaption>Av. Bonifácio Vilela, 113, com estacionamento</figcaption>
+        </figure>
+
+        <div class="chave" data-chave>
+          <p class="chave-dica" data-chave-dica>Aperte os botões</p>
+          <p class="chave-aviso" data-chave-aviso aria-live="polite"></p>
+          <svg class="chave-svg" viewBox="0 0 220 360" role="group" aria-label="Chave canivete interativa">
+            <defs>
+              <linearGradient id="metal" x1="0" x2="1">
+                <stop offset="0" stop-color="#8d939b"/><stop offset=".45" stop-color="#eef0f2"/><stop offset="1" stop-color="#9aa1a9"/>
+              </linearGradient>
+              <linearGradient id="corpo" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#4a4f57"/><stop offset="1" stop-color="#1e2024"/>
+              </linearGradient>
+              <radialGradient id="led">
+                <stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#f5961d"/><stop offset="1" stop-color="#f5961d" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="lamina-chave" data-lamina>
+              <path d="M97 128V24l8-12h13l5 9v22l8 7-8 7v13l9 8-9 8v15l7 7-7 7v13z" fill="url(#metal)" stroke="#6d737b" stroke-width="1.5"/>
+              <path d="M110 26v96" stroke="#7d838b" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <rect x="58" y="118" width="104" height="226" rx="46" fill="url(#corpo)"/>
+            <rect x="64" y="124" width="92" height="214" rx="40" fill="none" stroke="#5b6069" stroke-width="1.5"/>
+            <circle cx="110" cy="132" r="14" fill="url(#metal)" stroke="#6d737b" stroke-width="1.5"/>
+            <circle cx="110" cy="132" r="5" fill="#5b6069"/>
+            <circle class="led-brilho" cx="110" cy="160" r="14" fill="url(#led)"/>
+            <circle cx="110" cy="160" r="3.5" fill="#6b5a40" class="led"/>
+            <g class="botao-chave" data-acao="trancar" role="button" tabindex="0" aria-label="Trancar o carro">
+              <circle cx="110" cy="200" r="22" fill="#2a2d32" stroke="#62676f" stroke-width="1.5"/>
+              <rect x="102" y="199" width="16" height="12" rx="2" fill="#cfd3d8"/>
+              <path d="M105 199v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#cfd3d8" stroke-width="2.4"/>
+            </g>
+            <g class="botao-chave" data-acao="destravar" role="button" tabindex="0" aria-label="Destravar o carro">
+              <circle cx="110" cy="252" r="22" fill="#2a2d32" stroke="#62676f" stroke-width="1.5"/>
+              <rect x="102" y="251" width="16" height="12" rx="2" fill="#cfd3d8"/>
+              <path d="M105 251v-4a5 5 0 0 1 10 0" fill="none" stroke="#cfd3d8" stroke-width="2.4"/>
+            </g>
+            <g class="botao-chave" data-acao="porta-malas" role="button" tabindex="0" aria-label="Abrir o porta-malas">
+              <circle cx="110" cy="304" r="22" fill="#2a2d32" stroke="#62676f" stroke-width="1.5"/>
+              <path d="M98 309h24v-6l-4-7h-16l-4 7z" fill="none" stroke="#cfd3d8" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M101 303h18" stroke="#f5961d" stroke-width="2.2"/>
+            </g>
+            <g class="botao-chave botao-lateral" data-acao="lamina" role="button" tabindex="0" aria-label="Abrir ou fechar a lâmina da chave">
+              <rect x="156" y="176" width="14" height="44" rx="6" fill="#f5961d"/>
+              <rect x="160" y="186" width="6" height="24" rx="3" fill="#b8620a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
     <svg class="lamina" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
       <path class="lamina-fundo" d="M0 90V38h180l26 30 26-30h120l20 22 20-22h210l30 36 30-36h140l18 18 18-18h200l28 32 28-32h370v52z"/>
@@ -101,103 +159,244 @@
     </svg>
   </section>
 
-  <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
-    <div class="container pedido-grid">
-      <div>
-        <h2 id="pedido-titulo">O que aconteceu com a sua chave?</h2>
-        <p class="pedido-intro">Escolha a opção e diga qual é o carro. A mensagem já vai pronta pro nosso WhatsApp, e a gente responde com o orçamento.</p>
+  <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <div class="secao-topo revela">
+        <h2 id="servicos-titulo">O que a gente resolve</h2>
+        <p>Toque num serviço pra ver como funciona.</p>
       </div>
-      <div class="pedido-caixa" data-pedido>
-        <fieldset class="opcoes">
-          <legend>Situação</legend>
-          <label class="opcao"><input type="radio" name="situacao" value="Perdi a chave do carro e preciso de uma nova" checked><span>Perdi a chave</span></label>
-          <label class="opcao"><input type="radio" name="situacao" value="Quero fazer uma chave reserva"><span>Quero chave reserva</span></label>
-          <label class="opcao"><input type="radio" name="situacao" value="O controle ou a chave presença parou de funcionar"><span>O controle parou</span></label>
-          <label class="opcao"><input type="radio" name="situacao" value="O carro não liga, acho que é módulo ou imobilizador"><span>O carro não liga</span></label>
-          <label class="opcao"><input type="radio" name="situacao" value="Preciso de serviço em fechadura de casa ou empresa"><span>Fechadura de casa</span></label>
-        </fieldset>
-        <div class="campos">
-          <label for="carro">Carro, modelo e ano <span class="opcional">(se for de carro)</span></label>
-          <input id="carro" type="text" list="marcas" maxlength="60" autocomplete="off" placeholder="Ex.: Fiat Toro 2021">
-          <datalist id="marcas">
-            <option value="BMW"><option value="Chevrolet"><option value="Citroën"><option value="Fiat"><option value="Ford"><option value="Honda"><option value="Hyundai"><option value="Jeep"><option value="Mitsubishi"><option value="Nissan"><option value="Peugeot"><option value="Renault"><option value="Toyota"><option value="Volkswagen"><option value="Volvo">
-          </datalist>
-          <label class="check"><input type="checkbox" data-local> Estou com o carro parado na rua e preciso de atendimento no local</label>
-        </div>
-        <a class="btn btn-whats" data-pedido-link href="https://wa.me/5542999077777" target="_blank" rel="noopener noreferrer">
-          <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg>
-          Mandar no WhatsApp
-        </a>
-        <p class="aviso">O que você escrever aqui só vai na mensagem do WhatsApp. O site não guarda nada. <a href="privacidade.html">Política de Privacidade</a></p>
+      <div class="servicos-grid">
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><rect x="11" y="20" width="8" height="8" rx="1.5" class="destaque"/><path d="M24 24h19v6m-6-6v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="servico-nome">Chave codificada</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>A chave com chip que o carro precisa pra ligar. Perdeu a sua? Fazemos a chave nova e programamos no próprio carro.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="perdi">Pedir orçamento disso</a>
+          </div></div>
+        </article>
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18h20v5m-5-5v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="33" r="7" fill="none" class="destaque-traco" stroke-width="3"/><path d="M20 33h20v5m-5-5v4" fill="none" class="destaque-traco" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="servico-nome">Chave reserva</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>Uma cópia com chip pra deixar guardada. Sai bem mais em conta fazer antes de perder a única que tem.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="reserva">Pedir orçamento disso</a>
+          </div></div>
+        </article>
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="17" r="3" class="destaque"/><circle cx="24" cy="26" r="3" fill="currentColor"/><circle cx="24" cy="34" r="2.5" fill="currentColor"/><path d="M38 12a8 8 0 0 1 0 10M42 8a14 14 0 0 1 0 18" fill="none" class="destaque-traco ondas" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <span class="servico-nome">Controles e chave presença</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>Chave canivete, chave presença e controle de alarme novos, já programados e testados no carro.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="controle">Pedir orçamento disso</a>
+          </div></div>
+        </article>
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="19" y="19" width="10" height="10" rx="1.5" class="destaque"/><path d="M18 6v6m6-6v6m6-6v6M18 36v6m6-6v6m6-6v6M6 18h6m-6 6h6m-6 6h6M36 18h6m-6 6h6m-6 6h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            <span class="servico-nome">Módulos</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>Carro que não reconhece a chave ou não dá partida pode ser problema no módulo ou no imobilizador. Conte o que está acontecendo que a gente avalia.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="modulo">Pedir orçamento disso</a>
+          </div></div>
+        </article>
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="15" y="24" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="31" r="2.6" class="destaque"/><path d="M24 33v3" class="destaque-traco" stroke-width="2.6" stroke-linecap="round"/></svg>
+            <span class="servico-nome">Fechaduras de casa e empresa</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>Fechadura digital, troca de fechadura e cópias de chave comum e tetra.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="casa">Pedir orçamento disso</a>
+          </div></div>
+        </article>
+        <article class="servico revela" data-servico>
+          <button type="button" class="servico-cabeca" aria-expanded="false">
+            <svg class="servico-icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="21" r="5" class="destaque"/></svg>
+            <span class="servico-nome">Atendimento no local</span>
+            <span class="servico-mais" aria-hidden="true"></span>
+          </button>
+          <div class="servico-corpo"><div>
+            <p>Carro parado em outro lugar? Mande a localização pelo WhatsApp que a gente combina o atendimento.</p>
+            <a class="servico-pedir" href="#pedido" data-escolhe="perdi" data-local-sim>Pedir orçamento disso</a>
+          </div></div>
+        </article>
+      </div>
+    </div>
+    <div class="marcas" aria-label="Marcas com que já trabalhamos: BMW, Volvo, Fiat, Jeep, Toyota, Mitsubishi, Mercedes-Benz, Land Rover e muitas outras">
+      <div class="marcas-trilho" aria-hidden="true">
+        <span>BMW</span><span>Volvo</span><span>Fiat</span><span>Jeep</span><span>Toyota</span><span>Mitsubishi</span><span>Mercedes-Benz</span><span>Land Rover</span><span>e muitas outras</span>
+        <span>BMW</span><span>Volvo</span><span>Fiat</span><span>Jeep</span><span>Toyota</span><span>Mitsubishi</span><span>Mercedes-Benz</span><span>Land Rover</span><span>e muitas outras</span>
       </div>
     </div>
   </section>
 
-  <section class="servicos" id="servicos" aria-labelledby="servicos-titulo">
-    <div class="container">
-      <h2 id="servicos-titulo">O que a gente resolve</h2>
-      <ul class="lista-servicos">
-        <li>
-          <h3>Chave codificada</h3>
-          <p>A chave com chip que o carro precisa pra ligar. Fazemos a chave nova e programamos no próprio carro.</p>
-        </li>
-        <li>
-          <h3>Chave reserva</h3>
-          <p>Uma cópia com chip pra deixar guardada. Sai bem mais barato fazer antes de perder a única que tem.</p>
-        </li>
-        <li>
-          <h3>Controles e chave presença</h3>
-          <p>Chave canivete, chave presença e controle de alarme novos, já programados e testados no carro.</p>
-        </li>
-        <li>
-          <h3>Módulos</h3>
-          <p>Carro que não reconhece a chave ou não dá partida pode ser problema no módulo ou no imobilizador. Chame no WhatsApp e conte o que está acontecendo.</p>
-        </li>
-        <li>
-          <h3>Fechaduras de casa e empresa</h3>
-          <p>Fechadura digital, troca de fechadura e cópias de chave comum e tetra.</p>
-        </li>
-        <li>
-          <h3>Atendimento no local</h3>
-          <p>Carro parado em outro lugar? Mande a localização pelo WhatsApp que a gente combina o atendimento.</p>
-        </li>
-      </ul>
-      <p class="marcas"><strong>Já fizemos chaves de</strong> BMW, Volvo, Fiat, Jeep, Toyota, Mitsubishi, Mercedes-Benz, Land Rover e muitas outras marcas.</p>
+  <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="container pedido-grid">
+      <div class="pedido-lado revela">
+        <h2 id="pedido-titulo">Orçamento em três toques</h2>
+        <p class="pedido-intro">Conte o que aconteceu e qual é o carro. A mensagem chega pronta no WhatsApp da loja e a gente responde com o valor.</p>
+        <ol class="passos" aria-label="Etapas do orçamento">
+          <li class="ativo" data-indicador="1">O que aconteceu</li>
+          <li data-indicador="2">Qual o carro</li>
+          <li data-indicador="3">Mandar</li>
+        </ol>
+      </div>
+
+      <div class="wizard revela" data-wizard>
+        <div class="wizard-barra" aria-hidden="true"><span data-barra></span></div>
+
+        <div class="painel ativo" data-painel="1">
+          <h3 class="painel-titulo" tabindex="-1">O que aconteceu?</h3>
+          <div class="situacoes" role="radiogroup" aria-label="Situação">
+            <button type="button" class="situacao" role="radio" aria-checked="false" data-situacao="perdi" data-texto="Perdi a chave do carro e preciso de uma nova">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="15" cy="24" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 24h19v6m-6-6v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 6l8 8m0-8-8 8" stroke="#f5961d" stroke-width="3" stroke-linecap="round"/></svg>
+              Perdi a chave
+            </button>
+            <button type="button" class="situacao" role="radio" aria-checked="false" data-situacao="reserva" data-texto="Quero fazer uma chave reserva">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18h20v5m-5-5v4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="33" r="7" fill="none" stroke="#f5961d" stroke-width="3"/><path d="M20 33h20v5m-5-5v4" fill="none" stroke="#f5961d" stroke-width="3" stroke-linecap="round"/></svg>
+              Quero chave reserva
+            </button>
+            <button type="button" class="situacao" role="radio" aria-checked="false" data-situacao="controle" data-texto="O controle ou a chave presença parou de funcionar">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="6" width="20" height="36" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="17" r="3" fill="#f5961d"/><circle cx="24" cy="26" r="3" fill="currentColor"/><circle cx="24" cy="34" r="2.5" fill="currentColor"/></svg>
+              O controle parou
+            </button>
+            <button type="button" class="situacao" role="radio" aria-checked="false" data-situacao="modulo" data-texto="O carro não liga ou não reconhece a chave, acho que é módulo ou imobilizador">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="12" width="24" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="19" y="19" width="10" height="10" rx="1.5" fill="#f5961d"/><path d="M18 6v6m12-6v6M18 36v6m12-6v6M6 18h6m-6 12h6M36 18h6m-6 12h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              O carro não liga
+            </button>
+            <button type="button" class="situacao" role="radio" aria-checked="false" data-situacao="casa" data-texto="Preciso de serviço em fechadura de casa ou empresa">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="15" y="24" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="31" r="2.6" fill="#f5961d"/></svg>
+              Fechadura de casa
+            </button>
+          </div>
+        </div>
+
+        <div class="painel" data-painel="2" hidden>
+          <h3 class="painel-titulo" tabindex="-1" data-titulo-2>Qual é o carro?</h3>
+          <div data-parte-carro>
+            <p class="rotulo" id="rotulo-marca">Marca</p>
+            <div class="marcas-opcoes" role="radiogroup" aria-labelledby="rotulo-marca">
+              <button type="button" class="chip" role="radio" aria-checked="false">Fiat</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Volkswagen</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Chevrolet</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Jeep</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Toyota</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Ford</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Hyundai</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Renault</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Honda</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">BMW</button>
+              <button type="button" class="chip" role="radio" aria-checked="false">Outra</button>
+            </div>
+            <label class="rotulo" for="modelo">Modelo e ano</label>
+            <input id="modelo" type="text" maxlength="50" autocomplete="off" placeholder="Ex.: Toro 2021">
+            <label class="check"><input type="checkbox" data-local> O carro está parado na rua e preciso de atendimento no local</label>
+          </div>
+          <div data-parte-casa hidden>
+            <label class="rotulo" for="detalhe">Conte rapidinho o que precisa <span class="opcional">(se quiser)</span></label>
+            <input id="detalhe" type="text" maxlength="80" autocomplete="off" placeholder="Ex.: instalar fechadura digital na porta da frente">
+          </div>
+          <div class="painel-acoes">
+            <button type="button" class="btn btn-texto" data-voltar>Voltar</button>
+            <button type="button" class="btn btn-escuro" data-avancar>Ver a mensagem</button>
+          </div>
+        </div>
+
+        <div class="painel" data-painel="3" hidden>
+          <h3 class="painel-titulo" tabindex="-1">Confira e mande</h3>
+          <div class="conversa" aria-label="Prévia da mensagem do WhatsApp">
+            <div class="conversa-topo">
+              <span class="conversa-avatar" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 30 32 12l24 18" fill="none" stroke="#8fa6c0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 31a12 12 0 1 0 0 14" fill="none" stroke="#f5961d" stroke-width="7" stroke-linecap="round"/></svg></span>
+              <span><b>Casa das Fechaduras</b><small data-conversa-status>online</small></span>
+            </div>
+            <div class="conversa-corpo">
+              <p class="balao"><span data-balao></span><span class="balao-hora" data-hora></span></p>
+            </div>
+          </div>
+          <div class="painel-acoes">
+            <button type="button" class="btn btn-texto" data-voltar>Voltar</button>
+            <a class="btn btn-whats" data-pedido-link href="https://wa.me/5542999077777" target="_blank" rel="noopener noreferrer">
+              <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg>
+              Mandar no WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <p class="aviso">O que você escolhe aqui só vai na mensagem do WhatsApp. O site não guarda nada. <a href="privacidade.html">Política de Privacidade</a></p>
+      </div>
     </div>
   </section>
 
   <section class="trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
     <div class="container">
-      <div class="trabalhos-topo">
-        <h2 id="trabalhos-titulo">Chaves que saíram daqui</h2>
-        <a class="link-insta" href="https://www.instagram.com/chaveirocasadasfechaduras/" target="_blank" rel="noopener noreferrer">Ver mais no Instagram</a>
+      <div class="trabalhos-topo revela">
+        <div>
+          <h2 id="trabalhos-titulo">Chaves que saíram daqui</h2>
+          <p>Toque numa foto pra ver grande.</p>
+        </div>
+        <div class="galeria-setas">
+          <button type="button" class="seta" data-galeria-seta="-1" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="seta" data-galeria-seta="1" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
       </div>
     </div>
-    <ul class="galeria" tabindex="0" aria-label="Fotos de trabalhos, role para o lado">
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qv_7VECaASaNYH3JsCLgTuKwJbHeRIkI0sM5FE4Ii36SQ90VFkKvemWioSx7GR1TZ9FZt-YD0kz1igfZQuvgkBIQT_H2PFuDt9hOx_JxO2d5dAWdWUgdv-m5FydAdY854QWixFHcjvMPh3=w700-h700-k-no" alt="Chave presença BMW nova na mão, com o carro ao fundo" width="700" height="700" loading="lazy"><figcaption>BMW</figcaption></figure></li>
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q10y_UfY57OMv_jnaUrzGlaqo4KBkTUUuyVhvFlv3aT95Jr1vDgpY7Rt77AQ5_HzYCIAqfgzjjHIYEuTc-7Rt7PyDvZhzovZo1SP2XliHc2scc6v6lo4EZwdD4Bzb2MNfbqe2tmp_F31oW=w700-h700-k-no" alt="Duas chaves Volvo prontas na frente do volante" width="700" height="700" loading="lazy"><figcaption>Volvo</figcaption></figure></li>
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TwuHoeEyoeG4tf9sU3K5mMDR_tEOgwy8uaH5Kf11klxA12lx3X2jIDOx6coqG4A1yVBTcZW8-8kZMuWeeB7uJYBlZztILrkKcSkQS5DF4fbmCYDb8-x4M2HlubWAeOEb1pAoEX=w700-h700-k-no" alt="Parede com várias chaves e controles de carro" width="700" height="700" loading="lazy"><figcaption>Chaves e controles</figcaption></figure></li>
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9o4He3JiA98MfBCGw4lliv2oxmB9V6zvgimclIRIz11mNvOQRC93WcdGvoAatc6Wcl457uiupzh_iqs3KAX3yizo9pKZZQhE1n3IryQWHSmvNzZ_Va15iHBDMbkc0XnW9SmU4MZnCaRbU=w700-h700-k-no" alt="Chaves Fiat na mão, com o carro ao fundo" width="700" height="700" loading="lazy"><figcaption>Fiat</figcaption></figure></li>
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TcXKHxyj_foHN9lDovczKZX8TZ-GCsSMB5N57obSceJwfsSeOeJlbdv1c8Yjup6kugBe3vhHHK7FvRcZd2extzoPldyj6dYMnCFQvrbILpiaJ9teDSx_SF-KIEmpxhtu6d8wN1LUiyb_IH=w700-h700-k-no" alt="Chaves programadas na frente do painel de um Fiat" width="700" height="700" loading="lazy"><figcaption>Fiat</figcaption></figure></li>
-      <li><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGLbmGxQ0TW0xL0D7Pdf7eywPLeMZMGSGFqc0tm-2xWDe5MjJfmTtYrtpWi_a8qEwLtpj4QJBQecBfxWSfud31A4qpkn-nVxzgmtKjQ-Ze9v9aSZ8t0s0_SVMTswbglwIVApha-8OUXsnl=w700-h700-k-no" alt="Chaves novas na frente de um carro prata dentro da loja" width="700" height="700" loading="lazy"><figcaption>Fiat</figcaption></figure></li>
+    <ul class="galeria" data-galeria>
+      <li><button type="button" class="foto" data-foto="0"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qv_7VECaASaNYH3JsCLgTuKwJbHeRIkI0sM5FE4Ii36SQ90VFkKvemWioSx7GR1TZ9FZt-YD0kz1igfZQuvgkBIQT_H2PFuDt9hOx_JxO2d5dAWdWUgdv-m5FydAdY854QWixFHcjvMPh3=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Qv_7VECaASaNYH3JsCLgTuKwJbHeRIkI0sM5FE4Ii36SQ90VFkKvemWioSx7GR1TZ9FZt-YD0kz1igfZQuvgkBIQT_H2PFuDt9hOx_JxO2d5dAWdWUgdv-m5FydAdY854QWixFHcjvMPh3=w1400-k-no" alt="Chave presença BMW nova na mão, com o carro ao fundo" width="700" height="700" loading="lazy"><span>BMW</span></button></li>
+      <li><button type="button" class="foto" data-foto="1"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q10y_UfY57OMv_jnaUrzGlaqo4KBkTUUuyVhvFlv3aT95Jr1vDgpY7Rt77AQ5_HzYCIAqfgzjjHIYEuTc-7Rt7PyDvZhzovZo1SP2XliHc2scc6v6lo4EZwdD4Bzb2MNfbqe2tmp_F31oW=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q10y_UfY57OMv_jnaUrzGlaqo4KBkTUUuyVhvFlv3aT95Jr1vDgpY7Rt77AQ5_HzYCIAqfgzjjHIYEuTc-7Rt7PyDvZhzovZo1SP2XliHc2scc6v6lo4EZwdD4Bzb2MNfbqe2tmp_F31oW=w1400-k-no" alt="Duas chaves Volvo prontas na frente do volante" width="700" height="700" loading="lazy"><span>Volvo</span></button></li>
+      <li><button type="button" class="foto" data-foto="2"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TwuHoeEyoeG4tf9sU3K5mMDR_tEOgwy8uaH5Kf11klxA12lx3X2jIDOx6coqG4A1yVBTcZW8-8kZMuWeeB7uJYBlZztILrkKcSkQS5DF4fbmCYDb8-x4M2HlubWAeOEb1pAoEX=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TwuHoeEyoeG4tf9sU3K5mMDR_tEOgwy8uaH5Kf11klxA12lx3X2jIDOx6coqG4A1yVBTcZW8-8kZMuWeeB7uJYBlZztILrkKcSkQS5DF4fbmCYDb8-x4M2HlubWAeOEb1pAoEX=w1400-k-no" alt="Parede com várias chaves e controles de carro" width="700" height="700" loading="lazy"><span>Chaves e controles</span></button></li>
+      <li><button type="button" class="foto" data-foto="3"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9o4He3JiA98MfBCGw4lliv2oxmB9V6zvgimclIRIz11mNvOQRC93WcdGvoAatc6Wcl457uiupzh_iqs3KAX3yizo9pKZZQhE1n3IryQWHSmvNzZ_Va15iHBDMbkc0XnW9SmU4MZnCaRbU=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T9o4He3JiA98MfBCGw4lliv2oxmB9V6zvgimclIRIz11mNvOQRC93WcdGvoAatc6Wcl457uiupzh_iqs3KAX3yizo9pKZZQhE1n3IryQWHSmvNzZ_Va15iHBDMbkc0XnW9SmU4MZnCaRbU=w1400-k-no" alt="Chaves Fiat na mão, com o carro ao fundo" width="700" height="700" loading="lazy"><span>Fiat</span></button></li>
+      <li><button type="button" class="foto" data-foto="4"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TcXKHxyj_foHN9lDovczKZX8TZ-GCsSMB5N57obSceJwfsSeOeJlbdv1c8Yjup6kugBe3vhHHK7FvRcZd2extzoPldyj6dYMnCFQvrbILpiaJ9teDSx_SF-KIEmpxhtu6d8wN1LUiyb_IH=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TcXKHxyj_foHN9lDovczKZX8TZ-GCsSMB5N57obSceJwfsSeOeJlbdv1c8Yjup6kugBe3vhHHK7FvRcZd2extzoPldyj6dYMnCFQvrbILpiaJ9teDSx_SF-KIEmpxhtu6d8wN1LUiyb_IH=w1400-k-no" alt="Chaves programadas na frente do painel de um Fiat" width="700" height="700" loading="lazy"><span>Fiat</span></button></li>
+      <li><button type="button" class="foto" data-foto="5"><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGLbmGxQ0TW0xL0D7Pdf7eywPLeMZMGSGFqc0tm-2xWDe5MjJfmTtYrtpWi_a8qEwLtpj4QJBQecBfxWSfud31A4qpkn-nVxzgmtKjQ-Ze9v9aSZ8t0s0_SVMTswbglwIVApha-8OUXsnl=w700-h700-k-no" data-grande="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TGLbmGxQ0TW0xL0D7Pdf7eywPLeMZMGSGFqc0tm-2xWDe5MjJfmTtYrtpWi_a8qEwLtpj4QJBQecBfxWSfud31A4qpkn-nVxzgmtKjQ-Ze9v9aSZ8t0s0_SVMTswbglwIVApha-8OUXsnl=w1400-k-no" alt="Chaves novas na frente de um carro prata dentro da loja" width="700" height="700" loading="lazy"><span>Fiat</span></button></li>
     </ul>
+    <div class="container"><a class="link-insta revela" href="https://www.instagram.com/chaveirocasadasfechaduras/" target="_blank" rel="noopener noreferrer">Ver mais no Instagram @chaveirocasadasfechaduras</a></div>
   </section>
+
+  <dialog class="visor" data-visor aria-label="Foto ampliada">
+    <figure>
+      <img data-visor-img src="data:," alt="">
+      <figcaption data-visor-legenda></figcaption>
+    </figure>
+    <button type="button" class="visor-fechar" data-visor-fechar aria-label="Fechar foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+    <button type="button" class="visor-seta visor-ant" data-visor-seta="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="visor-seta visor-prox" data-visor-seta="1" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </dialog>
 
   <section class="avaliacoes" aria-labelledby="avaliacoes-titulo">
     <div class="container">
-      <h2 id="avaliacoes-titulo">Quem já precisou, recomenda</h2>
-      <div class="avaliacoes-grid">
-        <blockquote><p>Foi ágil, atencioso e resolveu o problema com muita competência. Recomendo de olhos fechados!</p><footer>Cliente no Google</footer></blockquote>
-        <blockquote><p>Melhor em trabalho, atendimento e rapidez para chegar até minha casa. Super recomendo.</p><footer>Cliente no Google</footer></blockquote>
-        <blockquote><p>Trabalho impecável e atendimento nota 10.</p><footer>Cliente no Google</footer></blockquote>
+      <div class="avaliacoes-topo revela">
+        <h2 id="avaliacoes-titulo">Quem já precisou, recomenda</h2>
+        <p class="nota-grande"><span>4,7</span><span class="estrelas" aria-hidden="true">★★★★★</span><small>246 avaliações no Google</small></p>
       </div>
-      <a class="link-google" href="https://www.google.com/maps/search/?api=1&amp;query=Chaveiro%20Casa%20das%20Fechaduras&amp;query_place_id=ChIJSZ0tnUAa6JQRxh4ayX-w-QM" target="_blank" rel="noopener noreferrer">Ler as 246 avaliações no Google</a>
+      <div class="carrossel revela" data-carrossel aria-roledescription="carrossel" aria-label="Avaliações de clientes">
+        <div class="carrossel-trilho" data-trilho>
+          <blockquote class="depoimento"><p>Excelente profissional! Foi ágil, atencioso e resolveu o problema com muita competência. Recomendo de olhos fechados!</p><footer>Cliente no Google</footer></blockquote>
+          <blockquote class="depoimento"><p>Melhor em trabalho, atendimento e rapidez para chegar até minha casa. Super recomendo.</p><footer>Cliente no Google</footer></blockquote>
+          <blockquote class="depoimento"><p>Trabalho impecável e atendimento nota 10. Indico de olhos fechados!</p><footer>Cliente no Google</footer></blockquote>
+          <blockquote class="depoimento"><p>Ótimo atendimento, e super satisfeito pela qualidade do serviço.</p><footer>Cliente no Google</footer></blockquote>
+        </div>
+        <div class="carrossel-controles">
+          <div class="pontos" data-pontos></div>
+          <a class="link-google" href="https://www.google.com/maps/search/?api=1&amp;query=Chaveiro%20Casa%20das%20Fechaduras&amp;query_place_id=ChIJSZ0tnUAa6JQRxh4ayX-w-QM" target="_blank" rel="noopener noreferrer">Ler todas no Google</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="loja" id="loja" aria-labelledby="loja-titulo">
     <div class="container loja-grid">
-      <div>
+      <div class="revela">
         <h2 id="loja-titulo">Loja no Centro, com estacionamento</h2>
         <p class="endereco">Av. Bonifácio Vilela, 113<br>Centro, Ponta Grossa – PR<br>84010-330</p>
         <table class="horarios">
@@ -209,13 +408,14 @@
           </tbody>
         </table>
         <ul class="contatos">
-          <li><a href="https://wa.me/5542999077777" target="_blank" rel="noopener noreferrer">WhatsApp (42) 99907-7777</a></li>
-          <li><a href="https://wa.me/5542991635761" target="_blank" rel="noopener noreferrer">WhatsApp (42) 99163-5761</a></li>
-          <li><a href="tel:+554232234147">Telefone (42) 3223-4147</a></li>
-          <li><a href="mailto:fechaduras.chaveiro@gmail.com">fechaduras.chaveiro@gmail.com</a></li>
+          <li><a href="https://wa.me/5542999077777" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>WhatsApp (42) 99907-7777</a></li>
+          <li><a href="https://wa.me/5542991635761" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>WhatsApp (42) 99163-5761</a></li>
+          <li><a href="tel:+554232234147"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Telefone (42) 3223-4147</a></li>
+          <li><a href="mailto:fechaduras.chaveiro@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>fechaduras.chaveiro@gmail.com</a></li>
         </ul>
       </div>
-      <div class="mapa" data-mapa>
+      <div class="mapa revela" data-mapa>
+        <svg class="mapa-pino" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s-14-12.5-14-23a14 14 0 0 1 28 0c0 10.5-14 23-14 23z" fill="#f5961d"/><circle cx="24" cy="21" r="5.5" fill="#2f3237"/></svg>
         <p>O mapa é do Google e só carrega se você pedir.</p>
         <button type="button" class="btn btn-escuro" data-mapa-btn>Mostrar o mapa</button>
         <a class="link-rota" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chaveiro%20Casa%20das%20Fechaduras&amp;destination_place_id=ChIJSZ0tnUAa6JQRxh4ayX-w-QM" target="_blank" rel="noopener noreferrer">Abrir rota no Google Maps</a>
@@ -247,10 +447,13 @@
   <div class="container"><p class="credito">Feito com amor <svg class="ctd-coracao" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg> por <a href="https://camargotechdesign.com.br" target="_blank" rel="noopener noreferrer">Camargo Tech &amp; Design</a></p></div>
 </footer>
 
-<a class="whats-flutuante" href="https://wa.me/5542999077777?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20preciso%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp">
-  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg>
-</a>
+<div class="whats-area">
+  <p class="whats-balao" data-whats-balao hidden>Perdeu a chave? Chama a gente aqui<button type="button" data-whats-balao-fechar aria-label="Fechar aviso">×</button></p>
+  <a class="whats-flutuante" href="https://wa.me/5542999077777?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20preciso%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg>
+  </a>
+</div>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
