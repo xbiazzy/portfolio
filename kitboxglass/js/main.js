@@ -3,6 +3,7 @@
   document.documentElement.classList.add('js');
 
   var WHATS = '5547999643902';
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HORARIOS = { 0: [], 1: [[480, 1080]], 2: [[480, 1080]], 3: [[480, 1080]], 4: [[480, 1080]], 5: [[480, 1080]], 6: [] };
 
   function $(s, el) { return (el || document).querySelector(s); }
@@ -61,18 +62,54 @@
     if (!box) return;
     var link = $('[data-pedido-link]', box);
     var medidas = $('#medidas', box);
+    var soBox = $('[data-so-box]', box);
+    var sim = $('[data-simulador]', box);
+    function val(n) { return $('input[name="' + n + '"]:checked', box).value; }
     function montar() {
-      var tipo = $('input[name="tipo"]:checked', box).value;
-      var qtd = $('input[name="qtd"]:checked', box).value;
-      var texto = 'Olá, vim pelo site e quero um orçamento de ' + tipo + '.';
+      var tipo = val('tipo');
+      var ehBox = tipo === 'box de banheiro';
+      soBox.classList.toggle('fechado', !ehBox);
+      $$('input', soBox).forEach(function (i) { i.disabled = !ehBox; });
+      var texto = 'Olá, vim pelo site e quero um orçamento de ' + tipo;
+      if (ehBox) texto += ' ' + val('modelo') + ', porta ' + val('porta') + ', perfil ' + val('perfil');
+      texto += '.';
+      var qtd = val('qtd');
       texto += qtd === '1' ? ' É para 1 ambiente.' : ' São ' + qtd + ' ambientes.';
       var m = medidas.value.replace(/\s+/g, ' ').trim().slice(0, 80);
       if (m) texto += ' Medidas: ' + m + '.';
       link.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto);
+      if (sim) {
+        sim.setAttribute('data-modelo', val('modelo') === 'com grade' ? 'grade' : 'liso');
+        sim.setAttribute('data-porta', val('porta') === 'de abrir' ? 'abrir' : 'correr');
+        sim.setAttribute('data-perfil', val('perfil').split(' ')[0]);
+      }
     }
-    box.addEventListener('change', montar);
+    box.addEventListener('change', function (e) {
+      montar();
+      if (sim && e.target.name === 'porta') demo();
+    });
     medidas.addEventListener('input', montar);
     montar();
+    if (!sim) return;
+    var timer;
+    function demo() {
+      if (calmo) return;
+      clearTimeout(timer);
+      sim.classList.remove('aberto');
+      timer = setTimeout(function () {
+        sim.classList.add('aberto');
+        timer = setTimeout(function () { sim.classList.remove('aberto'); }, 1800);
+      }, 250);
+    }
+    $('[data-sim-abrir]', sim).addEventListener('click', function () { clearTimeout(timer); sim.classList.toggle('aberto'); });
+    if (!calmo && 'IntersectionObserver' in window) {
+      var o = new IntersectionObserver(function (ents) {
+        if (!ents[0].isIntersecting) return;
+        o.disconnect();
+        setTimeout(demo, 400);
+      }, { threshold: 0.6 });
+      o.observe(sim);
+    }
   }
 
   function mapa() {
@@ -90,7 +127,6 @@
     });
   }
 
-  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function revelar() {
     var els = $$('.revela, .revela-filhos');
