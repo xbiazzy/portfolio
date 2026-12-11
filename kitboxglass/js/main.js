@@ -90,7 +90,71 @@
     });
   }
 
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function revelar() {
+    var els = $$('.revela, .revela-filhos');
+    if (!('IntersectionObserver' in window) || calmo) { els.forEach(function (e) { e.classList.add('visivel'); }); return; }
+    var obs = new IntersectionObserver(function (itens) {
+      itens.forEach(function (it) {
+        if (it.isIntersecting) { it.target.classList.add('visivel'); obs.unobserve(it.target); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { obs.observe(e); });
+  }
+
+  function trena() {
+    var fita = $('[data-trena-fita]');
+    var caixa = $('[data-trena-caixa]');
+    var valor = $('[data-trena-valor]');
+    if (!fita) return;
+    var barra = fita.parentNode;
+    var pedido = false;
+    function medir() {
+      pedido = false;
+      var y = window.scrollY;
+      var total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var prog = Math.min(1, Math.max(0, y / total));
+      var largura = barra.clientWidth;
+      var x = prog * largura;
+      fita.style.width = x + 'px';
+      var cx = Math.min(x, largura - caixa.offsetWidth);
+      caixa.style.left = Math.max(0, cx) + 'px';
+      var metros = (y / 1000).toFixed(2).replace('.', ',');
+      valor.textContent = metros + ' m';
+      barra.classList.toggle('ativa', y > 20);
+    }
+    function pedir() { if (!pedido) { pedido = true; window.requestAnimationFrame(medir); } }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    medir();
+  }
+
+  function contar() {
+    var el = $('[data-conta]');
+    if (!el || calmo || !('IntersectionObserver' in window)) return;
+    var alvo = parseInt(el.getAttribute('data-conta'), 10);
+    el.textContent = '0';
+    var obs = new IntersectionObserver(function (itens) {
+      if (!itens[0].isIntersecting) return;
+      obs.disconnect();
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        el.textContent = String(n);
+        el.classList.remove('trocou');
+        void el.offsetWidth;
+        el.classList.add('trocou');
+        if (n >= alvo) clearInterval(t);
+      }, 170);
+    }, { threshold: 0.6 });
+    obs.observe(el);
+  }
+
   status();
   pedido();
   mapa();
+  revelar();
+  trena();
+  contar();
 })();

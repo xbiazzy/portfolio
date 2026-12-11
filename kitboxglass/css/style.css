@@ -63,7 +63,7 @@ p { margin: 0 0 1em; }
 .estrelas svg { width: 20px; height: 20px; fill: currentColor; }
 
 .hero-foto { margin: 0; justify-self: center; width: min(100%, 460px); }
-.cotado { position: relative; padding: 2.6rem 2.6rem 0 0; }
+.cotado { position: relative; padding: 2.6rem 2.6rem 0 0; overflow: hidden; }
 .cotado img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid var(--perfil); }
 .cota { position: absolute; display: flex; align-items: center; justify-content: center; color: var(--perfil); }
 .cota i { position: absolute; background: var(--perfil); }
@@ -199,14 +199,137 @@ p { margin: 0 0 1em; }
   .onde-grid { grid-template-columns: 1fr 1.2fr; align-items: stretch; }
 }
 
-.js .cota i { animation: abre 1s cubic-bezier(.2, .7, .2, 1) .3s both; }
+.trena { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; pointer-events: none; }
+.trena-fita { position: absolute; left: 0; top: -3px; height: 8px; width: 0; background: repeating-linear-gradient(90deg, var(--perfil) 0 1px, transparent 1px 10px) left top / 100% 3px no-repeat, var(--trena); border-bottom: 1px solid #c99a10; }
+.trena-caixa { position: absolute; top: -6px; left: 0; transform: translateX(-2px); background: var(--perfil); color: var(--trena); font-family: var(--display); font-weight: 700; font-stretch: 90%; font-size: .78rem; line-height: 1; padding: .3rem .45rem .3rem .4rem; border-radius: 4px 9px 9px 4px; white-space: nowrap; font-variant-numeric: tabular-nums; box-shadow: 0 2px 6px rgba(27, 29, 29, .25); opacity: 0; transition: opacity .3s; }
+.trena-caixa::before { content: ""; position: absolute; left: -5px; top: 50%; width: 5px; height: 10px; margin-top: -5px; background: var(--trena); border-radius: 2px 0 0 2px; }
+.trena.ativa .trena-caixa { opacity: 1; }
+
+.porta, .reflexo { position: absolute; top: 2.6rem; left: 0; right: 2.6rem; bottom: 0; pointer-events: none; }
+.porta { display: none; }
+.reflexo { overflow: hidden; border: 6px solid transparent; }
+.reflexo::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 38%; left: -60%; background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .0) 20%, rgba(255, 255, 255, .28) 50%, rgba(255, 255, 255, 0) 80%, transparent 100%); transform: skewX(-14deg); }
+
+.btn-trena, .topo-whats, .btn-escuro { position: relative; overflow: hidden; isolation: isolate; }
+.btn-trena::after, .topo-whats::after, .btn-escuro::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -70%; width: 50%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); transition: left .6s ease; }
+.btn-trena:hover::after, .topo-whats:hover::after, .btn-escuro:hover::after { left: 130%; }
+.btn:active, .opcoes span:active { transform: translateY(1px); }
+
+.galeria figure { position: relative; }
+.galeria figure::after { content: ""; position: absolute; inset: -10%; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .3) 50%, transparent 65%); transform: translateX(-100%); transition: transform .9s ease; pointer-events: none; }
+.galeria figure:hover::after { transform: translateX(100%); }
+.galeria img { transition: transform .8s cubic-bezier(.2, .8, .2, 1); }
+.galeria figure:hover img { transform: scale(1.05); }
+.g-pedido { transition: background-color .2s; }
+.g-pedido:hover { background: #ffd44d; }
+
+.whats-flutuante::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: onda 2.4s ease-out 3s infinite; }
+@keyframes onda { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+.ctd-coracao { animation: bate 1.6s ease-in-out infinite; transform-origin: center; }
+@keyframes bate { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(1); } }
+
+.js .titulo-anima .p { display: inline-block; opacity: 0; transform: translateY(.45em); animation: sobe .6s cubic-bezier(.2, .8, .2, 1) forwards; }
+.js .titulo-anima .p:nth-child(1) { animation-delay: .05s; }
+.js .titulo-anima .p:nth-child(2) { animation-delay: .1s; }
+.js .titulo-anima .p:nth-child(3) { animation-delay: .15s; }
+.js .titulo-anima .p:nth-child(4) { animation-delay: .2s; }
+.js .titulo-anima .p:nth-child(5) { animation-delay: .25s; }
+.js .titulo-anima .p:nth-child(6) { animation-delay: .3s; }
+.js .titulo-anima .p:nth-child(7) { animation-delay: .4s; }
+.js .titulo-anima .p:nth-child(8) { animation-delay: .5s; }
+.js .titulo-anima .p:nth-child(9) { animation-delay: .6s; }
+.js .titulo-anima .p:nth-child(8), .js .titulo-anima .p:nth-child(9) { background: linear-gradient(var(--trena), var(--trena)) no-repeat 0 88% / 0 .16em; animation: sobe .6s cubic-bezier(.2, .8, .2, 1) forwards, risca .7s ease forwards; }
+.js .titulo-anima .p:nth-child(8) { animation-delay: .5s, 1.5s; }
+.js .titulo-anima .p:nth-child(9) { animation-delay: .6s, 1.9s; }
+@keyframes sobe { to { opacity: 1; transform: none; } }
+@keyframes risca { to { background-size: 100% .16em; } }
+.js .entra { opacity: 0; animation: aparece .7s ease forwards; }
+.js .hero-sub.entra { animation-delay: .8s; }
+.js .hero-acoes.entra { animation-delay: .95s; }
+.js .nota.entra { animation-delay: 1.1s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.js .nota .estrelas svg, .js .nota-grande.visivel .estrelas svg { animation: estrela .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.js .nota-grande .estrelas svg { transform: scale(0); }
+.js .estrelas svg:nth-child(1) { animation-delay: 1.2s; }
+.js .estrelas svg:nth-child(2) { animation-delay: 1.3s; }
+.js .estrelas svg:nth-child(3) { animation-delay: 1.4s; }
+.js .estrelas svg:nth-child(4) { animation-delay: 1.5s; }
+.js .estrelas svg:nth-child(5) { animation-delay: 1.6s; }
+.js .nota-grande.visivel .estrelas svg:nth-child(1) { animation-delay: .2s; }
+.js .nota-grande.visivel .estrelas svg:nth-child(2) { animation-delay: .3s; }
+.js .nota-grande.visivel .estrelas svg:nth-child(3) { animation-delay: .4s; }
+.js .nota-grande.visivel .estrelas svg:nth-child(4) { animation-delay: .5s; }
+.js .nota-grande.visivel .estrelas svg:nth-child(5) { animation-delay: .6s; }
+@keyframes estrela { from { transform: scale(0) rotate(-90deg); } to { transform: none; } }
+
+.js .porta { display: block; border: 6px solid var(--perfil); background: linear-gradient(100deg, rgba(214, 230, 224, .55), rgba(214, 230, 224, .25) 40%, rgba(255, 255, 255, .5) 55%, rgba(214, 230, 224, .3)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); animation: desliza 1.5s cubic-bezier(.6, 0, .2, 1) .5s both; }
+@keyframes desliza { 0% { transform: translateX(0); opacity: 1; visibility: visible; } 80% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; visibility: hidden; } }
+.js .cotado img { animation: foto-entra 1.5s cubic-bezier(.6, 0, .2, 1) .5s both; }
+@keyframes foto-entra { from { filter: saturate(.3) brightness(1.15); } to { filter: none; } }
+.js .reflexo::before { animation: reflete 7s ease-in-out 2.4s infinite; }
+@keyframes reflete { 0% { left: -60%; } 22% { left: 130%; } 100% { left: 130%; } }
+.js .cota i { animation: abre 1s cubic-bezier(.2, .7, .2, 1) 1.8s both; }
 .js .cota-h i { --eixo: scaleX(0); }
-.js .cota-v i { --eixo: scaleY(0); animation-delay: .55s; }
-.js .cota b { animation: aparece .4s ease 1.1s both; }
+.js .cota-v i { --eixo: scaleY(0); animation-delay: 2.05s; }
+.js .cota b { animation: aparece .4s ease 2.6s both; }
 @keyframes abre { from { transform: var(--eixo); } to { transform: none; } }
-@keyframes aparece { from { opacity: 0; } to { opacity: 1; } }
+
+.js .revela { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.js .revela.visivel { opacity: 1; transform: none; }
+.js .revela-filhos > * { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
+.js .revela-filhos.visivel > * { opacity: 1; transform: none; }
+.js .revela-filhos.visivel > *:nth-child(2) { transition-delay: .12s; }
+.js .revela-filhos.visivel > *:nth-child(3) { transition-delay: .24s; }
+.js .revela-filhos.visivel > *:nth-child(4) { transition-delay: .36s; }
+.js .revela-filhos.visivel > *:nth-child(5) { transition-delay: .48s; }
+
+.js .dias li { border-top-color: transparent; }
+.js .dias li::after { content: ""; position: absolute; left: 0; right: 0; top: -1.5px; height: 1.5px; background: var(--vidro); transform: scaleX(0); transform-origin: left; transition: transform .9s cubic-bezier(.6, 0, .2, 1); }
+.js .dias.visivel li::after { transform: none; }
+.js .dias.visivel li:nth-child(2)::after { transition-delay: .35s; }
+.js .dias.visivel li:nth-child(3)::after { transition-delay: .7s; }
+.js .dias.visivel li:nth-child(2) { transition-delay: .35s; }
+.js .dias.visivel li:nth-child(3) { transition-delay: .7s; }
+.js .dia { transform: translateX(-10px); opacity: 0; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1) .5s, opacity .4s .5s; }
+.js .dias.visivel .dia { transform: none; opacity: 1; }
+
+.js .servico { border-left-color: transparent; position: relative; }
+.js .servico::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--perfil); transform: scaleY(0); transform-origin: top; transition: transform .8s cubic-bezier(.6, 0, .2, 1) .2s; }
+.js .servico.visivel::before { transform: none; }
+
+.js .porta-revela, .js .galeria.revela-filhos > figure { overflow: hidden; }
+.js .porta-revela img, .js .galeria.revela-filhos > figure img { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.7, 0, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1); }
+.js .porta-revela.visivel img, .js .galeria.revela-filhos.visivel > figure img { clip-path: inset(0 0 0 0); }
+.js .galeria.revela-filhos.visivel > figure:nth-child(2) img { transition-delay: .12s, 0s; }
+.js .galeria.revela-filhos.visivel > figure:nth-child(3) img { transition-delay: .24s, 0s; }
+.js .galeria.revela-filhos.visivel > figure:nth-child(4) img { transition-delay: .36s, 0s; }
+.js .porta-revela::before, .js .galeria.revela-filhos > figure::before { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; left: 0; width: 6px; background: var(--perfil); transform: translateX(-10px); }
+.js .porta-revela { position: relative; }
+.js .porta-revela::before { bottom: 2.2rem; }
+.js .porta-revela.visivel::before, .js .galeria.revela-filhos.visivel > figure::before { animation: perfil-passa 1.1s cubic-bezier(.7, 0, .2, 1) both; }
+.js .galeria.revela-filhos.visivel > figure:nth-child(2)::before { animation-delay: .12s; }
+.js .galeria.revela-filhos.visivel > figure:nth-child(3)::before { animation-delay: .24s; }
+.js .galeria.revela-filhos.visivel > figure:nth-child(4)::before { animation-delay: .36s; }
+@keyframes perfil-passa { 0% { left: 0; transform: none; } 99% { left: calc(100% - 6px); transform: none; } 100% { left: calc(100% - 6px); transform: translateX(10px); } }
+
+.js .elogios li { border-bottom-color: transparent; position: relative; }
+.js .elogios li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1.5px; height: 1.5px; background: #c5d1cd; transform: scaleX(0); transform-origin: left; transition: transform .8s ease .3s; }
+.js .elogios.visivel li::after { transform: none; }
+
+.obra-numero span { display: inline-block; font-variant-numeric: tabular-nums; }
+.obra-numero span.trocou { animation: troca .18s ease; }
+@keyframes troca { from { opacity: .2; transform: translateY(12%); } to { opacity: 1; transform: none; } }
+
+.opcoes span { transition: background-color .15s, color .15s, transform .1s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .cota i, .js .cota b { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .titulo-anima .p, .js .entra, .js .revela, .js .revela-filhos > *, .js .dia { opacity: 1 !important; transform: none !important; }
+  .js .titulo-anima .p:nth-child(8), .js .titulo-anima .p:nth-child(9) { background-size: 100% .16em; }
+  .js .nota-grande .estrelas svg { transform: none; }
+  .js .porta { display: none; }
+  .js .porta-revela img, .js .galeria.revela-filhos > figure img { clip-path: none; }
+  .js .porta-revela::before, .js .galeria.revela-filhos > figure::before { display: none; }
+  .js .dias li::after, .js .servico::before, .js .elogios li::after { transform: none; }
 }
