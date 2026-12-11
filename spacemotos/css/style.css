@@ -335,43 +335,7 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
 
 .defs-moto { position: absolute; width: 0; height: 0; overflow: hidden; }
 .tinta { fill: url(#mt-tanque); transition: fill .2s; }
-[data-tinta="candy"] .tinta { fill: url(#tinta-candy); }
-[data-tinta="cromo"] .tinta { fill: url(#tinta-cromo); }
-[data-tinta="hidro"] .tinta { fill: url(#tinta-hidro); }
-[data-tinta="laranja"] .tinta { fill: url(#tinta-laranja); }
-[data-tinta="verde"] .tinta { fill: url(#tinta-verde); }
 
-.provador { display: grid; grid-template-columns: 1.35fr 1fr; gap: 2.5rem; align-items: center; background: radial-gradient(600px 300px at 30% 60%, rgba(35, 72, 216, .28), transparent 70%), #0d1226; border: 1px solid var(--linha); border-radius: 10px; padding: 2rem; margin-bottom: 3.5rem; overflow: hidden; }
-.provador-palco { position: relative; aspect-ratio: 124 / 80; }
-.provador-palco::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 4%; height: 10%; background: radial-gradient(closest-side, rgba(0, 0, 0, .7), transparent); z-index: 0; }
-.provador-moto { position: absolute; inset: 0 0 8% 0; z-index: 1; }
-.moto-grande { width: 100%; height: 100%; overflow: visible; }
-.provador-nova { clip-path: inset(0 100% 0 0); }
-.provador-nova.pintando { animation: pinta 1.1s cubic-bezier(.6, 0, .3, 1) forwards; }
-@keyframes pinta { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.spray { position: absolute; top: 0; bottom: 8%; left: 0; width: 70px; margin-left: -35px; z-index: 2; opacity: 0; pointer-events: none; }
-.spray span { position: absolute; inset: 0; background: radial-gradient(closest-side, var(--cor-spray, rgba(111, 141, 255, .55)), transparent); filter: blur(6px); }
-.spray::before { content: ""; position: absolute; left: 50%; top: -6%; width: 18px; height: 30px; margin-left: -9px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, #8d96ad, #e9eef8 40%, #6a7390); box-shadow: 0 -6px 0 -2px #11131f; }
-.spray.vai { animation: spray-anda 1.1s cubic-bezier(.6, 0, .3, 1) forwards; }
-@keyframes spray-anda { 0% { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-.provador.treme .moto-grande { animation: treme .25s linear 4; }
-@keyframes treme { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(.6px, -.6px); } 75% { transform: translate(-.6px, .4px); } }
-.provador-nome { position: absolute; left: 0; top: 0; margin: 0; z-index: 3; font-family: var(--display); font-weight: 900; font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.7rem); color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
-.provador-nome.troca { animation: troca .4s ease; }
-.provador-lado h3 { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 1.8rem; margin-bottom: .4rem; }
-.provador-lado > p { color: var(--cinza); }
-.provador-botoes { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0 1rem; }
-.provador-botoes button { display: inline-flex; align-items: center; gap: .5rem; min-height: 46px; padding: .45rem .95rem .45rem .5rem; border-radius: 99px; border: 2px solid rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .04); color: #fff; font-family: var(--cond); font-weight: 700; font-size: 1.02rem; cursor: pointer; transition: border-color .2s, background .2s, transform .15s; }
-.provador-botoes button:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .5); }
-.provador-botoes button[aria-pressed="true"] { border-color: var(--laranja); background: rgba(255, 122, 26, .12); }
-.am { width: 28px; height: 28px; border-radius: 50%; display: inline-block; box-shadow: inset 0 -4px 6px rgba(0, 0, 0, .35), inset 0 3px 4px rgba(255, 255, 255, .4); }
-.am-azul { background: linear-gradient(#6f8dff, #2348d8 55%, #14287f); }
-.am-candy { background: linear-gradient(160deg, #ff9fb8, #ff1f5a 30%, #a1003a 75%, #4a0019); }
-.am-cromo { background: linear-gradient(#fff, #c9d1e4 35%, #5b6478 50%, #e9eef8 62%, #7d869c); }
-.am-hidro { background: repeating-conic-gradient(#1d1f26 0 25%, #3b3f4c 0 50%) 0 0 / 8px 8px; }
-.am-laranja { background: linear-gradient(#ffc08f, #ff7a1a 50%, #a84200); }
-.am-verde { background: linear-gradient(#d9ff8a, #4fbf1f 50%, #1d5c06); }
-.provador-obs { font-size: .9rem; color: var(--cinza); margin: 0; }
 
 .contagiros { position: absolute; right: 2%; bottom: -1.5rem; width: 132px; text-align: center; z-index: 3; }
 .contagiros svg { width: 100%; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
@@ -460,7 +424,6 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
 }
 
 @media (max-width: 860px) {
-  .provador { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.3rem; }
   .contagiros { width: 104px; right: 0; bottom: -1rem; }
   .hero-grid, .pintura-grid, .mecanica-grid, .oficina-grid { grid-template-columns: 1fr; gap: 2rem; }
   .hero { padding-top: 2rem; }

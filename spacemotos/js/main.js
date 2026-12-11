@@ -272,52 +272,6 @@
     }
   }
 
-  function provador() {
-    var p = $('[data-provador]');
-    if (!p) return;
-    var base = $('.camada-base', p).parentNode;
-    var nova = $('.provador-nova', p);
-    var spray = $('.spray', p);
-    var nome = $('[data-provador-nome]', p);
-    var botoes = $$('[data-escolha]', p);
-    var cores = { azul: 'rgba(111,141,255,.6)', candy: 'rgba(255,31,90,.6)', cromo: 'rgba(230,236,248,.7)', hidro: 'rgba(120,125,140,.6)', laranja: 'rgba(255,122,26,.6)', verde: 'rgba(120,220,60,.6)' };
-    var ocupado = false;
-    var fila = null;
-    function pintar(btn) {
-      var tinta = btn.getAttribute('data-escolha');
-      if (base.getAttribute('data-tinta') === tinta && !ocupado) return;
-      if (ocupado) { fila = btn; return; }
-      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      nome.textContent = btn.textContent.trim();
-      nome.classList.remove('troca'); void nome.offsetWidth; nome.classList.add('troca');
-      nova.setAttribute('data-tinta', tinta);
-      if (calmo) { base.setAttribute('data-tinta', tinta); return; }
-      ocupado = true;
-      spray.style.setProperty('--cor-spray', cores[tinta]);
-      nova.classList.remove('pintando'); spray.classList.remove('vai'); p.classList.remove('treme');
-      void nova.offsetWidth;
-      nova.classList.add('pintando'); spray.classList.add('vai'); p.classList.add('treme');
-      setTimeout(function () {
-        base.setAttribute('data-tinta', tinta);
-        nova.classList.remove('pintando');
-        spray.classList.remove('vai');
-        p.classList.remove('treme');
-        ocupado = false;
-        if (fila) { var f = fila; fila = null; pintar(f); }
-      }, 1150);
-    }
-    botoes.forEach(function (b) { b.addEventListener('click', function () { pintar(b); }); });
-    if ('IntersectionObserver' in window && !calmo) {
-      var demo = new IntersectionObserver(function (itens) {
-        if (itens[0].isIntersecting) {
-          demo.disconnect();
-          setTimeout(function () { if (base.getAttribute('data-tinta') === 'azul') pintar($('[data-escolha="candy"]', p)); }, 900);
-        }
-      }, { threshold: .5 });
-      demo.observe(p);
-    }
-  }
-
   function pneus() {
     var els = $$('.pneu');
     if (!('IntersectionObserver' in window) || calmo) { els.forEach(function (e) { e.classList.add('visivel'); }); return; }
@@ -382,7 +336,6 @@
   status();
   topo();
   contagiros();
-  provador();
   pneus();
   inclinar();
   carrossel();
