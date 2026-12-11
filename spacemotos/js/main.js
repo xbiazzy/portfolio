@@ -231,8 +231,122 @@
     }, { passive: true });
   }
 
+  function contagiros() {
+    var c = $('[data-contagiros]');
+    if (!c) return;
+    var ponteiro = $('[data-ponteiro]', c);
+    var marcha = -100;
+    var alvo = -100;
+    var giro = -100;
+    var ultimoY = window.scrollY;
+    var ultimoT = performance.now();
+    var acelerando = false;
+    function por(v) { ponteiro.style.transform = 'rotate(' + v + 'deg)'; }
+    if (calmo) { por(marcha); return; }
+    por(-135);
+    setTimeout(function () {
+      acelerando = true;
+      var inicio = performance.now();
+      function arranque(t) {
+        var p = Math.min(1, (t - inicio) / 1400);
+        var v = p < .45 ? -135 + (p / .45) * 245 : 110 - ((p - .45) / .55) * 210;
+        por(v);
+        if (p < 1) requestAnimationFrame(arranque); else { acelerando = false; giro = marcha; requestAnimationFrame(laco); }
+      }
+      requestAnimationFrame(arranque);
+    }, 900);
+    window.addEventListener('scroll', function () {
+      var agora = performance.now();
+      var vel = Math.abs(window.scrollY - ultimoY) / Math.max(16, agora - ultimoT);
+      ultimoY = window.scrollY;
+      ultimoT = agora;
+      alvo = Math.min(118, marcha + vel * 90);
+    }, { passive: true });
+    function laco(t) {
+      if (!acelerando) {
+        alvo += (marcha - alvo) * .04;
+        giro += (alvo - giro) * .18;
+        por(giro + Math.sin(t / 70) * 1.2);
+      }
+      requestAnimationFrame(laco);
+    }
+  }
+
+  function provador() {
+    var p = $('[data-provador]');
+    if (!p) return;
+    var base = $('.camada-base', p).parentNode;
+    var nova = $('.provador-nova', p);
+    var spray = $('.spray', p);
+    var nome = $('[data-provador-nome]', p);
+    var botoes = $$('[data-escolha]', p);
+    var cores = { azul: 'rgba(111,141,255,.6)', candy: 'rgba(255,31,90,.6)', cromo: 'rgba(230,236,248,.7)', hidro: 'rgba(120,125,140,.6)', laranja: 'rgba(255,122,26,.6)', verde: 'rgba(120,220,60,.6)' };
+    var ocupado = false;
+    var fila = null;
+    function pintar(btn) {
+      var tinta = btn.getAttribute('data-escolha');
+      if (base.getAttribute('data-tinta') === tinta && !ocupado) return;
+      if (ocupado) { fila = btn; return; }
+      botoes.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      nome.textContent = btn.textContent.trim();
+      nome.classList.remove('troca'); void nome.offsetWidth; nome.classList.add('troca');
+      nova.setAttribute('data-tinta', tinta);
+      if (calmo) { base.setAttribute('data-tinta', tinta); return; }
+      ocupado = true;
+      spray.style.setProperty('--cor-spray', cores[tinta]);
+      nova.classList.remove('pintando'); spray.classList.remove('vai'); p.classList.remove('treme');
+      void nova.offsetWidth;
+      nova.classList.add('pintando'); spray.classList.add('vai'); p.classList.add('treme');
+      setTimeout(function () {
+        base.setAttribute('data-tinta', tinta);
+        nova.classList.remove('pintando');
+        spray.classList.remove('vai');
+        p.classList.remove('treme');
+        ocupado = false;
+        if (fila) { var f = fila; fila = null; pintar(f); }
+      }, 1150);
+    }
+    botoes.forEach(function (b) { b.addEventListener('click', function () { pintar(b); }); });
+    if ('IntersectionObserver' in window && !calmo) {
+      var demo = new IntersectionObserver(function (itens) {
+        if (itens[0].isIntersecting) {
+          demo.disconnect();
+          setTimeout(function () { if (base.getAttribute('data-tinta') === 'azul') pintar($('[data-escolha="candy"]', p)); }, 900);
+        }
+      }, { threshold: .5 });
+      demo.observe(p);
+    }
+  }
+
+  function pneus() {
+    var els = $$('.pneu');
+    if (!('IntersectionObserver' in window) || calmo) { els.forEach(function (e) { e.classList.add('visivel'); }); return; }
+    var obs = new IntersectionObserver(function (itens) {
+      itens.forEach(function (i) { if (i.isIntersecting) { i.target.classList.add('visivel'); obs.unobserve(i.target); } });
+    }, { threshold: 1 });
+    els.forEach(function (e) { obs.observe(e); });
+  }
+
+  function inclinar() {
+    if (calmo || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    $$('.galeria figure, .foto-grande, .pintura-dupla figure, .foto-mecanica, .depoimentos blockquote').forEach(function (el) {
+      el.classList.add('inclina');
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(800px) rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 9) + 'deg) scale(1.02)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
   status();
   topo();
+  contagiros();
+  provador();
+  pneus();
+  inclinar();
   motoProgresso();
   parallax();
   marchas();
