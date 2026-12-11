@@ -360,50 +360,41 @@
   }
 
   function carrossel() {
-    var c = $('[data-carrossel]');
-    if (!c) return;
-    var trilho = $('[data-trilho]', c);
-    var slides = $$('.depoimento', trilho);
-    var pontos = $('[data-pontos]', c);
-    var atual = 0, timer = null, pausado = false;
-    slides.forEach(function (s, i) {
-      s.setAttribute('aria-roledescription', 'avaliação');
-      s.setAttribute('aria-label', (i + 1) + ' de ' + slides.length);
-      var p = document.createElement('button');
-      p.type = 'button';
-      p.className = 'ponto';
-      p.setAttribute('aria-label', 'Mostrar avaliação ' + (i + 1));
-      p.addEventListener('click', function () { ir(i); reiniciar(); });
-      pontos.appendChild(p);
-    });
-    var bolinhas = $$('.ponto', pontos);
-    function ir(i) {
-      atual = (i + slides.length) % slides.length;
-      trilho.style.transform = 'translateX(' + (-100 * atual) + '%)';
-      slides.forEach(function (s, j) { s.setAttribute('aria-hidden', String(j !== atual)); });
-      bolinhas.forEach(function (b, j) { b.setAttribute('aria-current', String(j === atual)); });
+    var trilho = $('[data-trilho]');
+    if (!trilho) return;
+    var ant = $('[data-ant]');
+    var prox = $('[data-prox]');
+    var cont = $('[data-contador]');
+    var cards = trilho.children;
+    function passo() { var c = cards[0]; return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0) : trilho.clientWidth; }
+    function porTela() { return Math.max(1, Math.round(trilho.clientWidth / passo())); }
+    function atualizar() {
+      var max = trilho.scrollWidth - trilho.clientWidth - 2;
+      ant.disabled = trilho.scrollLeft <= 2;
+      prox.disabled = trilho.scrollLeft >= max;
+      var primeiro = Math.round(trilho.scrollLeft / passo()) + 1;
+      var ultimo = Math.min(cards.length, primeiro + porTela() - 1);
+      cont.textContent = (primeiro === ultimo ? primeiro : primeiro + '–' + ultimo) + ' de ' + cards.length;
     }
-    function reiniciar() {
-      clearInterval(timer);
-      if (calmo) return;
-      timer = setInterval(function () { if (!pausado) ir(atual + 1); }, 5500);
-    }
-    c.addEventListener('mouseenter', function () { pausado = true; });
-    c.addEventListener('mouseleave', function () { pausado = false; });
-    c.addEventListener('focusin', function () { pausado = true; });
-    c.addEventListener('focusout', function () { pausado = false; });
-    var x0 = null;
-    trilho.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; pausado = true; }, { passive: true });
-    trilho.addEventListener('touchend', function (e) {
-      if (x0 !== null) {
-        var dx = e.changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 40) { ir(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
-      }
-      x0 = null;
-      pausado = false;
+    function mover(d) { trilho.scrollBy({ left: d * passo() * porTela(), behavior: calmo ? 'auto' : 'smooth' }); }
+    ant.addEventListener('click', function () { mover(-1); });
+    prox.addEventListener('click', function () { mover(1); });
+    trilho.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); mover(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); mover(-1); }
     });
-    ir(0);
-    reiniciar();
+    var t;
+    trilho.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(atualizar, 60); }, { passive: true });
+    window.addEventListener('resize', atualizar);
+    atualizar();
+    var mostrar = function () { [].forEach.call(cards, function (c, i) { setTimeout(function () { c.classList.add('visto'); }, calmo ? 0 : i * 90); }); };
+    if (calmo || !('IntersectionObserver' in window)) { mostrar(); return; }
+    var o = new IntersectionObserver(function (ents) {
+      if (!ents[0].isIntersecting) return;
+      mostrar();
+      o.disconnect();
+    }, { threshold: .2 });
+    o.observe(trilho);
   }
 
   function mapa() {
