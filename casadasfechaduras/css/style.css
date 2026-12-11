@@ -369,6 +369,7 @@ p { margin: 0 0 1rem; }
   .hero-grid, .pedido-grid, .loja-grid { grid-template-columns: 1fr; gap: 2.4rem; }
   .hero-foto img { aspect-ratio: 4 / 3.4; }
   .chave { width: 150px; left: -4px; bottom: -50px; }
+  .hero-foto figcaption { top: 0; bottom: auto; border-radius: 0 0 0 6px; font-size: .82rem; }
   .chave-dica { right: auto; left: 112%; top: 40%; }
   .avaliacoes-grid { grid-template-columns: 1fr; }
   .rodape-grid { grid-template-columns: 1fr; }
