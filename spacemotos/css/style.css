@@ -288,10 +288,11 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
 .btn-azul .ico-whats { transition: transform .3s; }
 .btn-azul:hover .ico-whats { transform: rotate(-12deg) scale(1.1); }
 
-.js figure.revela { overflow: hidden; opacity: 1; transform: none; clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); transition: clip-path 1s cubic-bezier(.7, 0, .2, 1); }
-.js figure.revela.visivel { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); }
-.js figure.revela img { transform: scale(1.12); transition: transform 1.4s cubic-bezier(.2, .8, .2, 1); }
-.js figure.revela.visivel img { transform: scale(1); }
+.js figure.revela { overflow: hidden; opacity: 1; transform: none; }
+.js figure.revela img { clip-path: polygon(0 0, 0 0, -20% 100%, -20% 100%); transform: scale(1.12); transition: clip-path 1s cubic-bezier(.7, 0, .2, 1), transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+.js figure.revela.visivel img { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); transform: scale(1); }
+.js figure.revela figcaption { opacity: 0; transition: opacity .6s .6s; }
+.js figure.revela.visivel figcaption { opacity: 1; }
 .js .galeria figure.revela.visivel:hover img { transform: scale(1.05); }
 
 .js .revela .marcha-num, .js .revela.secao-cabeca .marcha-num { display: inline-block; transform: translateY(40%) rotate(-25deg); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.6, .5, 1) .15s, opacity .4s .15s; }
@@ -335,7 +336,8 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
 
 @media (prefers-reduced-motion: reduce) {
   .js .titulo-anima .p, .js .hero-sub, .js .hero-acoes, .js .nota, .js .status, .js .hero-foto { animation: none !important; opacity: 1 !important; transform: none !important; }
-  .js figure.revela { clip-path: none !important; }
+  .js figure.revela img { clip-path: none !important; }
+  .js figure.revela figcaption { opacity: 1 !important; }
   .js figure.revela img { transform: none !important; }
   .js .revela .marcha-num, .js .revisao .checklist li { opacity: 1 !important; transform: none !important; }
   .js .revisao .checklist li::before { clip-path: none !important; }
