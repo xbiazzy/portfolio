@@ -161,8 +161,80 @@
     });
   }
 
+  function motoProgresso() {
+    var moto = $('[data-moto]');
+    var feita = $('[data-trilha-feita]');
+    if (!moto) return;
+    var svg = $('.moto-svg', moto);
+    var rodas = $$('.roda', moto);
+    var ultimoY = window.scrollY;
+    var ultimoT = performance.now();
+    var grau = 0;
+    var parado = null;
+    var pedido = false;
+
+    function desenhar() {
+      pedido = false;
+      var y = window.scrollY;
+      var total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var p = Math.min(1, Math.max(0, y / total));
+      var largura = moto.parentNode.clientWidth;
+      var margem = moto.offsetWidth / 2;
+      var x = margem + p * (largura - margem * 2);
+      moto.style.transform = 'translateX(' + x + 'px)';
+      feita.style.width = (p * 100) + '%';
+
+      var agora = performance.now();
+      var dt = Math.max(16, agora - ultimoT);
+      var vel = (y - ultimoY) / dt;
+      if (y !== ultimoY) moto.classList.toggle('volta', y < ultimoY);
+      ultimoY = y;
+      ultimoT = agora;
+
+      rodas.forEach(function (r) { r.style.transform = 'rotate(' + (y * 1.2) + 'deg)'; });
+
+      if (!calmo) {
+        var alvo = Math.min(38, Math.abs(vel) * 14);
+        grau = Math.max(alvo, grau * .85);
+        svg.style.transform = 'rotate(' + (-grau) + 'deg)';
+        moto.classList.add('andando');
+        clearTimeout(parado);
+        parado = setTimeout(function () {
+          grau = 0;
+          svg.style.transform = 'rotate(0deg)';
+          moto.classList.remove('andando');
+        }, 180);
+      }
+    }
+
+    function pedir() {
+      if (!pedido) { pedido = true; requestAnimationFrame(desenhar); }
+    }
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    desenhar();
+    moto.classList.remove('andando');
+  }
+
+  function parallax() {
+    var foto = $('.hero-foto');
+    if (!foto || calmo) return;
+    var pedido = false;
+    window.addEventListener('scroll', function () {
+      if (pedido) return;
+      pedido = true;
+      requestAnimationFrame(function () {
+        pedido = false;
+        var y = window.scrollY;
+        if (y < window.innerHeight * 1.2) foto.style.transform = 'translateY(' + (y * .12) + 'px)';
+      });
+    }, { passive: true });
+  }
+
   status();
   topo();
+  motoProgresso();
+  parallax();
   marchas();
   revelar();
   fotoHero();
