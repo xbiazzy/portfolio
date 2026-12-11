@@ -432,8 +432,11 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
   .chamada-pintura { grid-column: 1 / -1; }
   .foto-mecanica { position: static; max-width: 480px; }
   .servicos-extra { grid-template-columns: 1fr; gap: 1.1rem; }
-    .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
-  .galeria .g-larga { grid-column: 1 / -1; }
+    .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: .7rem; }
+  .galeria figure { aspect-ratio: 3 / 4; }
+  .galeria .g-alta { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 3 / 4; }
+  .galeria .g-larga { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+  .galeria img { object-position: center; }
   .rodape-grid { grid-template-columns: 1fr; }
   section { padding: 3.6rem 0; }
 }
