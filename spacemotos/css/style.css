@@ -36,7 +36,6 @@ p { margin: 0 0 1rem; }
 .pular { position: absolute; left: 1rem; top: -60px; z-index: 200; background: var(--laranja); color: var(--noite); padding: .6rem 1rem; font-weight: 600; text-decoration: none; border-radius: var(--raio); }
 .pular:focus { top: 1rem; }
 
-.previa { background: var(--laranja); color: #1a0d00; text-align: center; font-size: .85rem; font-weight: 600; padding: .45rem 1rem; }
 
 .topo { position: sticky; top: 0; z-index: 50; background: rgba(11, 15, 30, .82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
 .topo.rolou { border-color: var(--linha); background: rgba(11, 15, 30, .95); }
@@ -177,6 +176,7 @@ figcaption { font-family: var(--cond); font-weight: 600; color: var(--cinza); fo
 .galeria img { transition: transform .5s ease; }
 .galeria figure:hover img { transform: scale(1.04); }
 .galeria .g-alta { grid-row: span 2; }
+.galeria img.foco-esquerda { object-position: 30% center; }
 .galeria .g-larga { grid-column: span 2; }
 .link-insta { display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.6rem; font-family: var(--cond); font-weight: 700; font-size: 1.1rem; text-decoration: none; min-height: 44px; }
 .link-insta:hover { color: var(--azul-claro); }
