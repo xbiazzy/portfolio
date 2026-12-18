@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Top Car logos</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+html,body{margin:0;height:100%;background:#050505;overflow:hidden;cursor:none}
+img{display:none;width:100vw;height:100vh;object-fit:contain}
+img.on{display:block}
+</style>
+</head>
+<body>
+<img id="logo" src="logo.jpg" alt="Logo Top Car">
+<img id="capa" src="capa.jpg" alt="Capa Top Car">
+<script>
+{
+const show=()=>{const k=location.hash.slice(1)||'logo';for(const i of document.images)i.classList.toggle('on',i.id===k)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
